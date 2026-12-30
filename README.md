@@ -1,5 +1,7 @@
 # Cautela
 
+*[Read this in English](README.en.md)*
+
 Agente de investimentos que **não recomenda**. Ele responde com número medido,
 cita a fonte e termina declarando a limitação. Quando não tem número, diz que
 não sabe.
