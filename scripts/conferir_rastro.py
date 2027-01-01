@@ -1,13 +1,12 @@
 """Confere se o rastro chegou ao Langfuse, lendo de volta pela API.
 
-Existe porque telemetria e o tipo de coisa que falha em silencio: o SDK aceita a
-chamada, o processo termina, e ninguem descobre que nada foi enviado ate
-precisar do dado. A unica prova de que funciona e ler de volta.
+Telemetria falha em silêncio: o SDK aceita a chamada, o processo termina, e
+ninguém descobre que nada foi enviado até precisar do dado. A única prova de que
+funciona é ler de volta.
 
     python scripts/conferir_rastro.py
 
-O cliente le as credenciais do ambiente sozinho; este script nunca toca no valor
-das chaves.
+O cliente lê as credenciais do ambiente; este script não toca no valor delas.
 """
 
 from __future__ import annotations
@@ -15,68 +14,36 @@ from __future__ import annotations
 import sys
 from datetime import UTC, datetime, timedelta
 
-from dotenv import load_dotenv
+# A ingestão atrasa alguns minutos, e vazio logo depois de rodar não prova nada.
+JANELA = timedelta(days=1)
 
 
 def main() -> int:
-    load_dotenv()
-
     from langfuse import Langfuse
 
     cliente = Langfuse()
     if not cliente.auth_check():
-        print("Autenticacao recusada pelo Langfuse. Confira as chaves no .env.")
+        print("O Langfuse recusou a autenticação. Confira as chaves no ambiente.")
         return 1
 
-    # A API antiga de traces (`/api/public/traces`) responde 410 para
-    # organizacao criada a partir de setembro de 2026. O caminho atual e a de
-    # observacoes, com janela de tempo obrigatoria.
-    # Janela de um dia porque a ingestao tem atraso de alguns minutos, e
-    # conferir logo depois de rodar o agente devolvia vazio com tudo correto.
-    # Vazio aqui nao prova que nada foi enviado; prova que nada chegou AINDA.
-    #
-    # `fields` nao e opcional por comodidade. A v2 devolve grupos de campos, e o
-    # padrao e `core,basic`: nome, tipo e horario. Entrada, saida, modelo, token
-    # e custo ficam FORA, e vem ausentes, nao nulos. Sem pedir, este script
-    # mostrava a estrutura do rastro e nenhum conteudo, o que e pior do que nao
-    # mostrar nada: parece que o agente registrou uma geracao sem token.
+    # A API devolve grupos de campos, e o padrão é só nome, tipo e horário. O que
+    # não é pedido vem ausente, e parece que o agente não registrou.
     agora = datetime.now(UTC)
     pagina = cliente.api.observations.get_many(
-        fields="core,basic,io,model,usage",
-        from_start_time=agora - timedelta(days=1),
+        fields="core,basic,io",
+        from_start_time=agora - JANELA,
         to_start_time=agora + timedelta(hours=1),
         limit=50,
     )
     observacoes = getattr(pagina, "data", [])
     if not observacoes:
-        print("Autenticou, mas nenhuma observacao chegou nas ultimas 24 horas.")
-        print("Se o agente acabou de rodar, espere alguns minutos: a ingestao atrasa.")
+        print("Autenticou, e nada chegou nas últimas 24 horas. Se acabou de rodar, espere.")
         return 1
 
-    print(f"{len(observacoes)} observacoes nas ultimas 24 horas:\n")
+    print(f"{len(observacoes)} observações nas últimas 24 horas:\n")
     for o in observacoes:
-        linha = f"  {o.start_time}  {o.name}  ({o.type})"
-        modelo = getattr(o, "model", None)
-        if modelo:
-            linha += f"  modelo={modelo}"
-        uso = getattr(o, "usage_details", None)
-        if uso:
-            linha += f"  tokens={uso.get('input')}/{uso.get('output')}"
-        custo = getattr(o, "total_cost", None)
-        if custo is not None:
-            linha += f"  US$ {custo}"
-        print(linha)
-
-    # Uma geracao sem modelo e sem token e o sinal de que o atributo nao subiu,
-    # e nao de que a chamada foi barata. Vale dizer em voz alta.
-    mudas = [
-        o
-        for o in observacoes
-        if o.type == "GENERATION" and not getattr(o, "model", None) and not getattr(o, "usage_details", None)
-    ]
-    if mudas:
-        print(f"\nAtencao: {len(mudas)} geracao(oes) sem modelo e sem token.")
-        print("Confira se os atributos estao sendo passados na criacao da span.")
+        conteudo = "com conteúdo" if getattr(o, "input", None) or getattr(o, "output", None) else ""
+        print(f"  {o.start_time}  {o.name}  ({o.type})  {conteudo}")
     return 0
 
 
