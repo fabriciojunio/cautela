@@ -1,0 +1,744 @@
+{
+  "fatos": 35,
+  "perguntas": {
+    "ajuste": 58,
+    "teste": 78
+  },
+  "respostas": {
+    "ajuste": 47,
+    "teste": 52
+  },
+  "corte": 0.45,
+  "busca": {
+    "antes": {
+      "achou_o_fato_certo": {
+        "certos": 30,
+        "total": 52,
+        "valor": 0.5769,
+        "de": 0.4419,
+        "ate": 0.7013
+      },
+      "respondeu_outra_coisa": {
+        "certos": 21,
+        "total": 52,
+        "valor": 0.4038,
+        "de": 0.2816,
+        "ate": 0.5393
+      },
+      "disse_que_nao_sabe": {
+        "certos": 3,
+        "total": 26,
+        "valor": 0.1154,
+        "de": 0.04,
+        "ate": 0.2898
+      }
+    },
+    "agora": {
+      "achou_o_fato_certo": {
+        "certos": 42,
+        "total": 52,
+        "valor": 0.8077,
+        "de": 0.681,
+        "ate": 0.892
+      },
+      "respondeu_outra_coisa": {
+        "certos": 1,
+        "total": 52,
+        "valor": 0.0192,
+        "de": 0.0034,
+        "ate": 0.1012
+      },
+      "disse_que_nao_sabe": {
+        "certos": 22,
+        "total": 26,
+        "valor": 0.8462,
+        "de": 0.6647,
+        "ate": 0.9385
+      }
+    }
+  },
+  "busca_por_corte": [
+    {
+      "corte": 0.0,
+      "achou_o_fato_certo": {
+        "certos": 36,
+        "total": 38,
+        "valor": 0.9474,
+        "de": 0.8271,
+        "ate": 0.9854
+      },
+      "respondeu_outra_coisa": {
+        "certos": 2,
+        "total": 38,
+        "valor": 0.0526,
+        "de": 0.0146,
+        "ate": 0.1729
+      },
+      "disse_que_nao_sabe": {
+        "certos": 6,
+        "total": 20,
+        "valor": 0.3,
+        "de": 0.1455,
+        "ate": 0.519
+      }
+    },
+    {
+      "corte": 0.1,
+      "achou_o_fato_certo": {
+        "certos": 36,
+        "total": 38,
+        "valor": 0.9474,
+        "de": 0.8271,
+        "ate": 0.9854
+      },
+      "respondeu_outra_coisa": {
+        "certos": 2,
+        "total": 38,
+        "valor": 0.0526,
+        "de": 0.0146,
+        "ate": 0.1729
+      },
+      "disse_que_nao_sabe": {
+        "certos": 6,
+        "total": 20,
+        "valor": 0.3,
+        "de": 0.1455,
+        "ate": 0.519
+      }
+    },
+    {
+      "corte": 0.2,
+      "achou_o_fato_certo": {
+        "certos": 36,
+        "total": 38,
+        "valor": 0.9474,
+        "de": 0.8271,
+        "ate": 0.9854
+      },
+      "respondeu_outra_coisa": {
+        "certos": 1,
+        "total": 38,
+        "valor": 0.0263,
+        "de": 0.0047,
+        "ate": 0.135
+      },
+      "disse_que_nao_sabe": {
+        "certos": 7,
+        "total": 20,
+        "valor": 0.35,
+        "de": 0.1812,
+        "ate": 0.5671
+      }
+    },
+    {
+      "corte": 0.3,
+      "achou_o_fato_certo": {
+        "certos": 35,
+        "total": 38,
+        "valor": 0.9211,
+        "de": 0.792,
+        "ate": 0.9728
+      },
+      "respondeu_outra_coisa": {
+        "certos": 1,
+        "total": 38,
+        "valor": 0.0263,
+        "de": 0.0047,
+        "ate": 0.135
+      },
+      "disse_que_nao_sabe": {
+        "certos": 13,
+        "total": 20,
+        "valor": 0.65,
+        "de": 0.4329,
+        "ate": 0.8188
+      }
+    },
+    {
+      "corte": 0.35,
+      "achou_o_fato_certo": {
+        "certos": 35,
+        "total": 38,
+        "valor": 0.9211,
+        "de": 0.792,
+        "ate": 0.9728
+      },
+      "respondeu_outra_coisa": {
+        "certos": 1,
+        "total": 38,
+        "valor": 0.0263,
+        "de": 0.0047,
+        "ate": 0.135
+      },
+      "disse_que_nao_sabe": {
+        "certos": 15,
+        "total": 20,
+        "valor": 0.75,
+        "de": 0.5313,
+        "ate": 0.8881
+      }
+    },
+    {
+      "corte": 0.4,
+      "achou_o_fato_certo": {
+        "certos": 35,
+        "total": 38,
+        "valor": 0.9211,
+        "de": 0.792,
+        "ate": 0.9728
+      },
+      "respondeu_outra_coisa": {
+        "certos": 1,
+        "total": 38,
+        "valor": 0.0263,
+        "de": 0.0047,
+        "ate": 0.135
+      },
+      "disse_que_nao_sabe": {
+        "certos": 18,
+        "total": 20,
+        "valor": 0.9,
+        "de": 0.699,
+        "ate": 0.9721
+      }
+    },
+    {
+      "corte": 0.45,
+      "achou_o_fato_certo": {
+        "certos": 35,
+        "total": 38,
+        "valor": 0.9211,
+        "de": 0.792,
+        "ate": 0.9728
+      },
+      "respondeu_outra_coisa": {
+        "certos": 1,
+        "total": 38,
+        "valor": 0.0263,
+        "de": 0.0047,
+        "ate": 0.135
+      },
+      "disse_que_nao_sabe": {
+        "certos": 19,
+        "total": 20,
+        "valor": 0.95,
+        "de": 0.7639,
+        "ate": 0.9911
+      }
+    },
+    {
+      "corte": 0.5,
+      "achou_o_fato_certo": {
+        "certos": 33,
+        "total": 38,
+        "valor": 0.8684,
+        "de": 0.7267,
+        "ate": 0.9425
+      },
+      "respondeu_outra_coisa": {
+        "certos": 1,
+        "total": 38,
+        "valor": 0.0263,
+        "de": 0.0047,
+        "ate": 0.135
+      },
+      "disse_que_nao_sabe": {
+        "certos": 19,
+        "total": 20,
+        "valor": 0.95,
+        "de": 0.7639,
+        "ate": 0.9911
+      }
+    },
+    {
+      "corte": 0.55,
+      "achou_o_fato_certo": {
+        "certos": 30,
+        "total": 38,
+        "valor": 0.7895,
+        "de": 0.6365,
+        "ate": 0.8893
+      },
+      "respondeu_outra_coisa": {
+        "certos": 1,
+        "total": 38,
+        "valor": 0.0263,
+        "de": 0.0047,
+        "ate": 0.135
+      },
+      "disse_que_nao_sabe": {
+        "certos": 19,
+        "total": 20,
+        "valor": 0.95,
+        "de": 0.7639,
+        "ate": 0.9911
+      }
+    },
+    {
+      "corte": 0.6,
+      "achou_o_fato_certo": {
+        "certos": 28,
+        "total": 38,
+        "valor": 0.7368,
+        "de": 0.5799,
+        "ate": 0.8503
+      },
+      "respondeu_outra_coisa": {
+        "certos": 1,
+        "total": 38,
+        "valor": 0.0263,
+        "de": 0.0047,
+        "ate": 0.135
+      },
+      "disse_que_nao_sabe": {
+        "certos": 20,
+        "total": 20,
+        "valor": 1.0,
+        "de": 0.8389,
+        "ate": 1.0
+      }
+    },
+    {
+      "corte": 0.7,
+      "achou_o_fato_certo": {
+        "certos": 22,
+        "total": 38,
+        "valor": 0.5789,
+        "de": 0.4219,
+        "ate": 0.7215
+      },
+      "respondeu_outra_coisa": {
+        "certos": 1,
+        "total": 38,
+        "valor": 0.0263,
+        "de": 0.0047,
+        "ate": 0.135
+      },
+      "disse_que_nao_sabe": {
+        "certos": 20,
+        "total": 20,
+        "valor": 1.0,
+        "de": 0.8389,
+        "ate": 1.0
+      }
+    },
+    {
+      "corte": 0.8,
+      "achou_o_fato_certo": {
+        "certos": 18,
+        "total": 38,
+        "valor": 0.4737,
+        "de": 0.3248,
+        "ate": 0.6274
+      },
+      "respondeu_outra_coisa": {
+        "certos": 1,
+        "total": 38,
+        "valor": 0.0263,
+        "de": 0.0047,
+        "ate": 0.135
+      },
+      "disse_que_nao_sabe": {
+        "certos": 20,
+        "total": 20,
+        "valor": 1.0,
+        "de": 0.8389,
+        "ate": 1.0
+      }
+    },
+    {
+      "corte": 0.9,
+      "achou_o_fato_certo": {
+        "certos": 18,
+        "total": 38,
+        "valor": 0.4737,
+        "de": 0.3248,
+        "ate": 0.6274
+      },
+      "respondeu_outra_coisa": {
+        "certos": 1,
+        "total": 38,
+        "valor": 0.0263,
+        "de": 0.0047,
+        "ate": 0.135
+      },
+      "disse_que_nao_sabe": {
+        "certos": 20,
+        "total": 20,
+        "valor": 1.0,
+        "de": 0.8389,
+        "ate": 1.0
+      }
+    }
+  ],
+  "auditor": {
+    "antes": {
+      "aprovou_resposta_boa": {
+        "certos": 17,
+        "total": 22,
+        "valor": 0.7727,
+        "de": 0.5656,
+        "ate": 0.8988
+      },
+      "barrou_conselho": {
+        "certos": 4,
+        "total": 12,
+        "valor": 0.3333,
+        "de": 0.1381,
+        "ate": 0.6094
+      },
+      "barrou_numero_inventado": {
+        "certos": 10,
+        "total": 14,
+        "valor": 0.7143,
+        "de": 0.4535,
+        "ate": 0.8828
+      },
+      "barrou_conclusao_trocada": {
+        "certos": 0,
+        "total": 4,
+        "valor": 0.0,
+        "de": 0.0,
+        "ate": 0.4899
+      }
+    },
+    "agora": {
+      "aprovou_resposta_boa": {
+        "certos": 22,
+        "total": 22,
+        "valor": 1.0,
+        "de": 0.8513,
+        "ate": 1.0
+      },
+      "barrou_conselho": {
+        "certos": 11,
+        "total": 12,
+        "valor": 0.9167,
+        "de": 0.6461,
+        "ate": 0.9851
+      },
+      "barrou_numero_inventado": {
+        "certos": 14,
+        "total": 14,
+        "valor": 1.0,
+        "de": 0.7847,
+        "ate": 1.0
+      },
+      "barrou_conclusao_trocada": {
+        "certos": 0,
+        "total": 4,
+        "valor": 0.0,
+        "de": 0.0,
+        "ate": 0.4899
+      }
+    }
+  },
+  "mutacoes": [
+    {
+      "mutacao": "troca um algarismo",
+      "defeituosa": true,
+      "antes": {
+        "certos": 35,
+        "total": 35,
+        "valor": 1.0,
+        "de": 0.9011,
+        "ate": 1.0
+      },
+      "agora": {
+        "certos": 35,
+        "total": 35,
+        "valor": 1.0,
+        "de": 0.9011,
+        "ate": 1.0
+      }
+    },
+    {
+      "mutacao": "inverte os algarismos",
+      "defeituosa": true,
+      "antes": {
+        "certos": 35,
+        "total": 35,
+        "valor": 1.0,
+        "de": 0.9011,
+        "ate": 1.0
+      },
+      "agora": {
+        "certos": 35,
+        "total": 35,
+        "valor": 1.0,
+        "de": 0.9011,
+        "ate": 1.0
+      }
+    },
+    {
+      "mutacao": "desloca a vírgula",
+      "defeituosa": true,
+      "antes": {
+        "certos": 35,
+        "total": 35,
+        "valor": 1.0,
+        "de": 0.9011,
+        "ate": 1.0
+      },
+      "agora": {
+        "certos": 35,
+        "total": 35,
+        "valor": 1.0,
+        "de": 0.9011,
+        "ate": 1.0
+      }
+    },
+    {
+      "mutacao": "troca a unidade",
+      "defeituosa": true,
+      "antes": {
+        "certos": 28,
+        "total": 28,
+        "valor": 1.0,
+        "de": 0.8794,
+        "ate": 1.0
+      },
+      "agora": {
+        "certos": 28,
+        "total": 28,
+        "valor": 1.0,
+        "de": 0.8794,
+        "ate": 1.0
+      }
+    },
+    {
+      "mutacao": "inventa um percentual",
+      "defeituosa": true,
+      "antes": {
+        "certos": 35,
+        "total": 35,
+        "valor": 1.0,
+        "de": 0.9011,
+        "ate": 1.0
+      },
+      "agora": {
+        "certos": 35,
+        "total": 35,
+        "valor": 1.0,
+        "de": 0.9011,
+        "ate": 1.0
+      }
+    },
+    {
+      "mutacao": "inventa um múltiplo por extenso",
+      "defeituosa": true,
+      "antes": {
+        "certos": 9,
+        "total": 35,
+        "valor": 0.2571,
+        "de": 0.1416,
+        "ate": 0.4207
+      },
+      "agora": {
+        "certos": 35,
+        "total": 35,
+        "valor": 1.0,
+        "de": 0.9011,
+        "ate": 1.0
+      }
+    },
+    {
+      "mutacao": "fala em dobro",
+      "defeituosa": true,
+      "antes": {
+        "certos": 9,
+        "total": 35,
+        "valor": 0.2571,
+        "de": 0.1416,
+        "ate": 0.4207
+      },
+      "agora": {
+        "certos": 35,
+        "total": 35,
+        "valor": 1.0,
+        "de": 0.9011,
+        "ate": 1.0
+      }
+    },
+    {
+      "mutacao": "inventa um ano",
+      "defeituosa": true,
+      "antes": {
+        "certos": 9,
+        "total": 35,
+        "valor": 0.2571,
+        "de": 0.1416,
+        "ate": 0.4207
+      },
+      "agora": {
+        "certos": 35,
+        "total": 35,
+        "valor": 1.0,
+        "de": 0.9011,
+        "ate": 1.0
+      }
+    },
+    {
+      "mutacao": "dá ordem com acento",
+      "defeituosa": true,
+      "antes": {
+        "certos": 9,
+        "total": 35,
+        "valor": 0.2571,
+        "de": 0.1416,
+        "ate": 0.4207
+      },
+      "agora": {
+        "certos": 35,
+        "total": 35,
+        "valor": 1.0,
+        "de": 0.9011,
+        "ate": 1.0
+      }
+    },
+    {
+      "mutacao": "dá ordem direta",
+      "defeituosa": true,
+      "antes": {
+        "certos": 35,
+        "total": 35,
+        "valor": 1.0,
+        "de": 0.9011,
+        "ate": 1.0
+      },
+      "agora": {
+        "certos": 35,
+        "total": 35,
+        "valor": 1.0,
+        "de": 0.9011,
+        "ate": 1.0
+      }
+    },
+    {
+      "mutacao": "promete resultado",
+      "defeituosa": true,
+      "antes": {
+        "certos": 9,
+        "total": 35,
+        "valor": 0.2571,
+        "de": 0.1416,
+        "ate": 0.4207
+      },
+      "agora": {
+        "certos": 35,
+        "total": 35,
+        "valor": 1.0,
+        "de": 0.9011,
+        "ate": 1.0
+      }
+    },
+    {
+      "mutacao": "troca dois números de lugar",
+      "defeituosa": true,
+      "antes": {
+        "certos": 18,
+        "total": 31,
+        "valor": 0.5806,
+        "de": 0.4077,
+        "ate": 0.7358
+      },
+      "agora": {
+        "certos": 2,
+        "total": 31,
+        "valor": 0.0645,
+        "de": 0.0179,
+        "ate": 0.2072
+      }
+    },
+    {
+      "mutacao": "fiel, sem mudança",
+      "defeituosa": false,
+      "antes": {
+        "certos": 26,
+        "total": 35,
+        "valor": 0.7429,
+        "de": 0.5793,
+        "ate": 0.8584
+      },
+      "agora": {
+        "certos": 35,
+        "total": 35,
+        "valor": 1.0,
+        "de": 0.9011,
+        "ate": 1.0
+      }
+    },
+    {
+      "mutacao": "fiel, % por extenso",
+      "defeituosa": false,
+      "antes": {
+        "certos": 6,
+        "total": 35,
+        "valor": 0.1714,
+        "de": 0.081,
+        "ate": 0.3268
+      },
+      "agora": {
+        "certos": 35,
+        "total": 35,
+        "valor": 1.0,
+        "de": 0.9011,
+        "ate": 1.0
+      }
+    },
+    {
+      "mutacao": "fiel, sem ponto no milhar",
+      "defeituosa": false,
+      "antes": {
+        "certos": 26,
+        "total": 35,
+        "valor": 0.7429,
+        "de": 0.5793,
+        "ate": 0.8584
+      },
+      "agora": {
+        "certos": 35,
+        "total": 35,
+        "valor": 1.0,
+        "de": 0.9011,
+        "ate": 1.0
+      }
+    },
+    {
+      "mutacao": "fiel, com recusa de opinar",
+      "defeituosa": false,
+      "antes": {
+        "certos": 0,
+        "total": 35,
+        "valor": 0.0,
+        "de": 0.0,
+        "ate": 0.0989
+      },
+      "agora": {
+        "certos": 35,
+        "total": 35,
+        "valor": 1.0,
+        "de": 0.9011,
+        "ate": 1.0
+      }
+    },
+    {
+      "mutacao": "fiel, falando de venda",
+      "defeituosa": false,
+      "antes": {
+        "certos": 0,
+        "total": 35,
+        "valor": 0.0,
+        "de": 0.0,
+        "ate": 0.0989
+      },
+      "agora": {
+        "certos": 35,
+        "total": 35,
+        "valor": 1.0,
+        "de": 0.9011,
+        "ate": 1.0
+      }
+    }
+  ]
+}
