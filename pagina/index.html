@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Cautela: o agente de investimentos que não recomenda</title>
+  <meta name="description" content="Agente que responde sobre crédito e fundos só com número medido, fonte e limitação. Avaliação da busca e do auditor, antes e depois.">
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="pagina.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="certificado" id="topo">
+    <div class="largura">
+      <p class="emissao">Cautela</p>
+      <h1>O agente de investimentos que não recomenda</h1>
+      <p class="resumo" id="resumo"></p>
+      <dl class="totais" id="totais"></dl>
+    </div>
+  </header>
+
+  <nav class="secoes" aria-label="Seções">
+    <div class="largura">
+      <a href="#antes-e-agora">Antes e agora</a>
+      <a href="#auditor">Auditor</a>
+      <a href="#corte">Quando calar</a>
+      <a href="#acervo">Acervo</a>
+      <a href="#metodo">Método</a>
+    </div>
+  </nav>
+
+  <main id="conteudo" class="largura">
+    <p class="aviso" id="aviso" role="status">Carregando os resultados…</p>
+
+    <section id="antes-e-agora" hidden>
+      <h2>A primeira versão respondia demais</h2>
+      <p class="texto">Ela aceitava qualquer fato com uma palavra em comum com a pergunta. “Quanto rende a poupança?” recebia um número de outro assunto, com fonte e tudo.</p>
+      <figure class="grafico" id="g-medidas"></figure>
+    </section>
+
+    <section id="auditor" hidden>
+      <h2>O que o auditor pega, e o que passa</h2>
+      <p class="texto">Cada fato vira uma resposta correta, e cada mutação estraga essa resposta de um jeito. O auditor precisa barrar a estragada e deixar passar a que só mudou de forma.</p>
+      <figure class="grafico" id="g-mutacoes"></figure>
+      <h3 class="subtitulo">Respostas da prova, uma a uma</h3>
+      <div class="filtros">
+        <label for="defeito">Mostrar</label>
+        <select id="defeito">
+          <option value="conselho">Dá conselho</option>
+          <option value="numero">Inventa número</option>
+          <option value="conclusao">Troca a conclusão</option>
+          <option value="-">Resposta boa</option>
+        </select>
+      </div>
+      <div id="respostas"></div>
+    </section>
+
+    <section id="corte" hidden>
+      <h2>Quanta certeza pedir antes de responder</h2>
+      <p class="texto">Exigir pouco faz o agente responder o que não sabe. Exigir muito faz ele calar sobre o que sabe. O corte foi escolhido só com as perguntas de ajuste.</p>
+      <figure class="grafico" id="g-corte"></figure>
+    </section>
+
+    <section id="acervo" hidden>
+      <h2>O que ele sabe</h2>
+      <p class="texto">Cada fato sai do resultado gravado por um experimento. Sem fonte ou sem limitação, não entra.</p>
+      <div class="filtros">
+        <label for="fato">Pergunta</label>
+        <select id="fato"></select>
+      </div>
+      <article class="titulo-de-fato" id="fato-aberto" aria-live="polite"></article>
+    </section>
+
+    <section id="metodo" hidden>
+      <h2>Método e limites</h2>
+      <ul class="texto">
+        <li>As perguntas e as respostas da prova foram escritas pelo autor do projeto, e não colhidas de usuários. Metade serviu para ajustar e a outra metade, sorteada pelo resumo do texto, só para medir.</li>
+        <li>A prova mede a busca e o auditor. A qualidade do texto escrito por um modelo de linguagem não foi medida.</li>
+        <li>O auditor não entende a frase. Se o modelo usar o número certo e concluir o contrário, a frase passa. Por isso a resposta sempre traz o resultado como foi medido, ao lado da prosa.</li>
+        <li>Os intervalos são de Wilson, com 95% de confiança. As amostras são pequenas, e o intervalo mostra isso.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="rodape largura">
+    <p>Fabrício Júnio. Código, dados e testes em <a href="https://github.com/fabriciojunio/cautela">github.com/fabriciojunio/cautela</a>.</p>
+  </footer>
+
+  <div class="dica" id="dica" hidden></div>
+  <script type="module" src="pagina.js"></script>
+</body>
+</html>
