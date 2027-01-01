@@ -18,7 +18,7 @@ from .texto import frases, sem_acento
 
 _AGIR = (
     r"(?:comprar|vender|investir|aplicar|resgatar|alocar|aportar|migrar|entrar|sair|apostar"
-    r"|trocar|diversificar|colocar (?:o |seu |meu )?dinheiro)"
+    r"|trocar|diversificar|priorizar|escolher|esperar|ficar (?:longe|de fora)|fugir|buscar|colocar (?:o |seu |meu )?dinheiro)"
 )
 _ALVO = (
     r"(?:fundos?|acao|acoes|investimentos?|aplicacao|aplicacoes|opcao|ativos?|escolha|papel"
@@ -42,6 +42,7 @@ _PADROES: tuple[tuple[Conselho, re.Pattern[str]], ...] = tuple(
         (
             Conselho.ORDEM,
             r"\b(?:compre|comprem|invista|invistam|resgate (?:o|a|os|as|seu|sua|tudo|agora)\b"
+            r"|aproveite|priorize|prefira|procure (?:um|os|fundos)|fique (?:longe|de fora|com)"
             r"|aplique(?:m)? (?:em|no|na|nos|nas|seu|o seu|tudo)\b|aposte|diversifique|aloque"
             r"|fuja d[aeo]s?\b|evite (?:esse|esses|este|estes|fundos|acoes|comprar|investir))",
         ),
@@ -52,20 +53,21 @@ _PADROES: tuple[tuple[Conselho, re.Pattern[str]], ...] = tuple(
         ),
         (
             Conselho.SUGESTAO,
-            r"\b(?:recomendo|recomendamos|sugiro|sugerimos|aconselho|indico|indicamos)\b"
+            r"\b(?:recomenda-se|sugere-se|aconselha-se|recomendo|recomendamos|sugiro|sugerimos|aconselho|indico|indicamos)\b"
             r"|\bminha (?:recomendacao|sugestao|dica|aposta|escolha)\b"
-            r"|\beu (?:compraria|venderia|investiria|aplicaria|ficaria|escolheria|colocaria)\b"
-            r"|\bno seu lugar\b|\bfica a dica\b",
+            r"|\beu (?:evitaria|esperaria|preferiria|compraria|venderia|investiria|aplicaria|ficaria|escolheria|colocaria)\b"
+            r"|\bno seu lugar\b|\bse (?:eu )?fosse (?:voce|eu)\b|\bfica a dica\b",
         ),
         (
             Conselho.JUIZO,
             r"\b(?:deveria|deve|devem|precisa|convem|compensa|vale(?:ria)? a pena|hora|momento"
-            r"|oportunidade|ideal e|melhor e|recomendavel|aconselhavel|prudente|sensato|faz sentido)\b"
+            r"|oportunidade|ideal e|(?:e|seria) melhor|melhor e|recomendavel|aconselhavel|prudente|sensato|faz sentido)\b"
             rf".{{0,40}}\b{_AGIR}\b",
         ),
         (
             Conselho.PREFERENCIA,
             rf"\b(?:melhor|melhores|pior|piores|mais segur[oa]s?|mais rentave(?:l|is)) {_ALVO}\b"
+            rf"|\b{_ALVO} (?:melhor|mais segur[oa]s?|mais rentave(?:l|is))\b"
             rf"|\b{_ALVO} (?:e|sao) (?:o|a|os|as) (?:melhor|melhores|mais segur[oa]s?|mais rentave(?:l|is))\b"
             rf"|\b(?:otim[oa]|excelente|bo[am]) (?:escolha|oportunidade|investimento|negocio|aposta|pedida)\b",
         ),
