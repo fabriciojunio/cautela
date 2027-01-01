@@ -22,7 +22,7 @@ _PLURAIS = (
     ("ns", "m"), ("res", "r"), ("zes", "z"), ("s", ""),
 )  # fmt: skip
 _TERMINACOES = (
-    "amento", "imento", "ionar", "mente", "acao", "icao", "ador", "ante", "ente", "ivo", "iva",
+    "amento", "imento", "ionar", "mente", "ador", "ante", "ente", "ivo", "iva",
     "ado", "ada", "ido", "ida", "ando", "endo", "indo", "ar", "er", "ir", "ao", "am", "em",
     "a", "e", "o",
 )  # fmt: skip
