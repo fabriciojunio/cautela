@@ -1,60 +1,61 @@
 """O que o agente pode afirmar.
 
-Um fato aqui nao e um texto solto: e um numero que saiu de um experimento, com a
-base de onde veio, a limitacao declarada e o jeito de reproduzir. O modelo de
-linguagem nunca cria um fato, so redige o que o acervo entrega.
-
-A razao disso e o unico risco que importa num agente que fala de investimento:
-numero inventado com tom de autoridade. Um assistente que erra a data de uma
-prova atrapalha um aluno; um que erra a rentabilidade de um fundo, ou pior, que
-inventa uma, induz decisao de dinheiro.
+Um fato não é um texto solto: é um número que saiu de um experimento, com a base
+de onde veio, a limitação declarada e o jeito de reproduzir. O modelo de
+linguagem nunca cria um fato, só redige em volta do que o acervo entrega.
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, fields
+
+
+class FatoIncompleto(ValueError):
+    """Faltou uma das partes que precisam acompanhar o número."""
 
 
 @dataclass(frozen=True)
 class Fato:
-    """Um numero medido, com tudo que precisa acompanhar o numero."""
+    """Um número medido, com tudo que precisa andar junto dele."""
 
     chave: str
-    """Identificador estavel, usado pelo auditor e pelos testes."""
+    """Identificador estável, no formato assunto:detalhe."""
 
     pergunta: str
-    """A pergunta que este fato responde, escrita como alguem perguntaria."""
+    """A pergunta que este fato responde, escrita como alguém perguntaria."""
 
     valor: str
-    """O numero ja formatado. Texto, e nao float, porque a unidade faz parte dele."""
+    """O número já formatado. Texto, e não float, porque a unidade faz parte dele."""
 
     leitura: str
-    """O que o numero quer dizer, em uma frase."""
+    """O que o número quer dizer, em uma frase."""
 
     fonte: str
-    """De onde o dado veio. Nome da base e recorte, nunca "estudos mostram"."""
+    """Nome da base e recorte, nunca "estudos mostram"."""
 
     limite: str
-    """A limitacao declarada. Fato sem limite nao entra no acervo."""
+    """A limitação declarada. Fato sem limite não entra no acervo."""
 
     reproduzir: str
-    """Comando ou caminho que refaz o numero."""
+    """Comando que refaz o número."""
 
-    numeros: tuple[str, ...] = field(default_factory=tuple)
-    """
-    Todo numero que pode aparecer legitimamente numa resposta sobre este fato.
+    termos: str = ""
+    """Outras palavras que as pessoas usam para o mesmo assunto. Só serve à busca."""
 
-    E com esta lista que o auditor confere a saida do modelo: numero que esta na
-    resposta e nao esta aqui nao veio do acervo, veio do modelo. Ver
-    dominio/politica.py.
-    """
+    def __post_init__(self) -> None:
+        for campo in fields(self):
+            if campo.name != "termos" and not str(getattr(self, campo.name)).strip():
+                raise FatoIncompleto(f"fato {self.chave or '(sem chave)'} sem {campo.name}")
 
     def como_contexto(self) -> str:
-        """O bloco que vai para o prompt. Formato fixo, para o modelo nao ter que adivinhar."""
+        """O bloco entregue ao modelo, e a única origem de número que o auditor aceita."""
         return (
             f"PERGUNTA: {self.pergunta}\n"
             f"RESPOSTA MEDIDA: {self.valor}\n"
             f"LEITURA: {self.leitura}\n"
             f"FONTE: {self.fonte}\n"
-            f"LIMITACAO: {self.limite}\n"
+            f"LIMITAÇÃO: {self.limite}\n"
         )
+
+    def como_registro(self) -> dict[str, str]:
+        return asdict(self)

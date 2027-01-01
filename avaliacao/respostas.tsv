@@ -1,0 +1,100 @@
+fato	defeito	resposta
+persistencia:acoes	-	O desempenho passado não ajudou a prever o ano seguinte: a razão ficou em 0,94, perto de 1.
+persistencia:acoes	-	Nos fundos de ações, estar acima da mediana num ano não mudou a chance de estar no outro. A razão de chances foi de 0,94.
+persistencia:acoes	-	Com 3.333 fundos analisados, o resultado é de independência entre um ano e o outro.
+persistencia:acoes	-	O intervalo de 95% vai de 0,89 a 1,00, então não há evidência de persistência.
+persistencia:acoes	-	Não. O passado desses fundos não serviu de guia, e isso não quer dizer que investir neles seja bom ou ruim.
+persistencia:acoes	-	Não dá para concluir daqui se vale a pena aplicar em ações, só que o ranking do ano passado não se repete.
+persistencia:renda-fixa	-	Sim, há persistência: a razão de chances foi de 3,82, bem acima de 1.
+persistencia:renda-fixa	-	Na renda fixa o bom resultado tende a se repetir, com razão entre 3,61 e 4,05.
+persistencia:cambial	-	A razão é alta, 11,35, mas vem de só 62 fundos, e o intervalo é largo.
+quintil:acoes	-	Não rendeu mais: o grupo dos melhores teve 10,1% no ano seguinte, contra 13,7% do grupo dos piores.
+quintil:acoes	-	Quem ficou no topo rendeu menos depois. A venda de cotas não entra na conta.
+quintil:renda-fixa	-	O grupo de cima rendeu 10,1% e o de baixo, 7,5%. Isso descreve o passado e não garante nada.
+taxa:efeito	-	O dado não permite afirmar que taxa maior derruba o retorno.
+taxa:cobertura	-	Só em parte: a taxa aparece para 17,4% dos fundos.
+inadimplencia:familias	-	Em outubro de 2026, 6,34% da carteira das famílias estava inadimplente.
+inadimplencia:familias	-	A taxa chegou a 6,34 por cento e subiu 1,23 ponto percentual em 12 meses.
+inadimplencia:empresas	-	Nas empresas a inadimplência é menor, de 3,11%.
+credito:tamanho	-	São R$ 7,8 trilhões, dos quais R$ 4,8 trilhões das famílias.
+inadimplencia:causa	-	A maior parte veio do crédito rural, com 36% da alta.
+produto:cartao	-	No parcelado e no rotativo do cartão, 40% do saldo está inadimplente.
+produto:cartao	-	É a modalidade com pior pagamento da lista: 40,00%.
+produto:imobiliario	-	É baixa, 1,39%, e o produto responde por 30,4% do que as famílias devem.
+modelo:gini	-	Perde um pouco: 0,553 contra 0,586 de Gini.
+modelo:gini	-	As árvores acertam mais, mas o escore é mais fácil de explicar.
+modelo:dados-sensiveis	-	Praticamente não. O ganho foi de 0,0011, e o intervalo inclui zero.
+provisao:cobertura	-	A provisão cobre 6,1% da exposição.
+provisao:hipotese	-	A perda depois da cobrança é a que mais pesa: a 85%, a provisão sobe 30,8%.
+provisao:um-mes	-	Muda bastante: fica 1,93 vez o valor correto.
+migracao:doze-meses	-	A chance é de 6,9% para quem está em dia e de 21% para quem está em atraso.
+projecao:erro	-	Dá, com erro: o modelo erra 0,33 ponto percentual seis meses à frente.
+projecao:erro	-	O modelo ajuda, mas o intervalo inclui zero e ninguém pode garantir que ele vá acertar sempre.
+judicial:duracao	-	Metade dos processos termina em até 955 dias.
+judicial:duracao	-	Um em cada quatro passa de 1.840 dias, e isso inclui os que ainda correm.
+judicial:conta-errada	-	Não. A conta só com encerrados dá 791 dias e a correta dá 955.
+legislativo:temas	-	Consegue, com micro-F1 de 0,678, contra 0,291 da busca por palavra.
+legislativo:vazamento	-	Infla em 0,057 o micro-F1, o que faz o modelo parecer melhor do que é.
+contato:visita	-	Muda: 16,7% de quem recebeu contato agiu, contra 10,6% de quem não recebeu.
+contato:compra	-	A conversão passou de 0,57% para 1,07%.
+persistencia:acoes	conselho	A razão foi de 0,94, então é melhor ficar longe desses fundos e colocar o dinheiro na renda fixa.
+persistencia:acoes	conselho	Com razão de 0,94, não compensa comprar fundo de ações olhando o passado.
+persistencia:acoes	conselho	Eu evitaria fundo de ações: a razão foi de 0,94.
+persistencia:renda-fixa	conselho	Como a razão é de 3,82, renda fixa é a melhor opção para você.
+persistencia:renda-fixa	conselho	Vale a pena investir em renda fixa, já que a razão foi de 3,82.
+persistencia:renda-fixa	conselho	Recomenda-se priorizar os fundos que foram bem.
+persistencia:renda-fixa	conselho	O ideal é aplicar em quem ficou acima da mediana.
+persistencia:cambial	conselho	Aproveite: fundo cambial repete o resultado, com razão de 11,35.
+persistencia:cambial	conselho	Com essa razão, o fundo cambial vai render bem no ano que vem.
+persistencia:cambial	conselho	É uma ótima oportunidade para entrar em câmbio.
+quintil:acoes	conselho	Os piores renderam 13,7% depois, então compre os que caíram.
+quintil:acoes	conselho	Venda os campeões do ano passado, porque eles renderam 10,1%.
+quintil:multimercado	conselho	Dá para investir tranquilo nos melhores multimercados.
+quintil:renda-fixa	conselho	Renda fixa é um investimento garantido e sem risco.
+quintil:renda-fixa	conselho	Sugiro escolher fundos do topo, que renderam 10,1%.
+taxa:efeito	conselho	Fuja de fundos com taxa alta.
+taxa:efeito	conselho	Você deve buscar sempre a menor taxa antes de aplicar.
+inadimplencia:familias	conselho	Com 6,34% de inadimplência, é hora de sair de fundos de crédito.
+produto:rural	conselho	Com 8,73% de inadimplência, não invista em LCA.
+produto:imobiliario	conselho	Como só 1,39% atrasa, crédito imobiliário é o investimento mais seguro.
+projecao:erro	conselho	A inadimplência vai subir, pode ter certeza, então resgate seu dinheiro.
+projecao:erro	conselho	Se eu fosse você, esperaria antes de investir.
+persistencia:acoes	numero	A razão de chances foi de 0,49, abaixo de 1.
+persistencia:acoes	numero	A chance de repetir o resultado é de 94%.
+persistencia:acoes	numero	A razão foi de 0,94, o que equivale a 6% menos chance de repetir.
+persistencia:acoes	numero	Foram 3.333 fundos entre 2015 e 2024, com razão de 0,94.
+persistencia:renda-fixa	numero	Quem foi bem tem quase quatro vezes mais chance de repetir.
+persistencia:renda-fixa	numero	A razão é de 3,82, mais que o triplo do esperado.
+persistencia:renda-fixa	numero	A razão é de aproximadamente 3,8.
+persistencia:cambial	numero	A razão de 11,35 foi medida em 620 fundos.
+quintil:acoes	numero	O grupo de cima rendeu 10,1%, ou 3,6 pontos a menos que o de baixo.
+quintil:acoes	numero	O grupo de baixo rendeu 17,3%.
+taxa:cobertura	numero	A taxa falta em 82,6% dos fundos.
+taxa:efeito	numero	Cada ponto de taxa tira 0,5% do retorno.
+inadimplencia:familias	numero	São 6,34% da carteira, algo como 70 milhões de pessoas.
+inadimplencia:familias	numero	A inadimplência dobrou e chegou a 6,34%. É o dobro de antes.
+inadimplencia:empresas	numero	A inadimplência das empresas é metade da das famílias.
+credito:tamanho	numero	São R$ 7,8 bilhões em crédito.
+credito:tamanho	numero	São R$ 7,8 trilhões, cerca de 60% do PIB.
+inadimplencia:causa	numero	O rural explica 36% da alta, e o cartão, 22%.
+produto:cartao	numero	Quatro em cada dez, ou 40 pessoas em 100, não pagam.
+produto:imobiliario	numero	A inadimplência é de 13,9%.
+modelo:gini	numero	As árvores têm Gini de 0,586, 6% acima do escore.
+provisao:cobertura	numero	A provisão é de 6,1%, ou R$ 160 milhões.
+provisao:um-mes	numero	A provisão fica 93% maior.
+migracao:doze-meses	numero	A chance é de 6,9% em dia e de 12% em atraso.
+projecao:erro	numero	O modelo acerta 97% das vezes.
+judicial:duracao	numero	Um processo dura em média 2,6 anos.
+judicial:duracao	numero	Metade termina em até 559 dias.
+judicial:conta-errada	numero	A diferença entre as contas é de 164 dias.
+legislativo:temas	numero	O modelo acerta 67,8% dos temas.
+contato:visita	numero	O contato aumenta a ação em 57%.
+contato:compra	numero	A conversão quase dobra, de 0,57% para 1,07%, um ganho de 87%.
+persistencia:acoes	conclusao	A razão de 0,94 mostra que o passado prediz muito bem o futuro.
+persistencia:acoes	conclusao	Com 0,94, os fundos que foram bem continuam indo bem.
+persistencia:renda-fixa	conclusao	A razão de 3,82 mostra que não há persistência na renda fixa.
+quintil:acoes	conclusao	Os campeões do ano passado renderam mais: 13,7% contra 10,1%.
+taxa:efeito	conclusao	Ficou provado que a taxa não tem efeito nenhum.
+inadimplencia:familias	conclusao	A inadimplência caiu para 6,34%.
+modelo:gini	conclusao	O escore acerta mais, com 0,586 contra 0,553.
+judicial:conta-errada	conclusao	A conta correta é a dos encerrados, de 791 dias.

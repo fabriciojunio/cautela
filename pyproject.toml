@@ -1,34 +1,67 @@
 [project]
 name = "cautela"
-version = "0.1.0"
-description = "Agente de investimentos que nao recomenda: responde com numero medido, fonte e limitacao"
+version = "1.0.0"
+description = "Agente que responde sobre crédito e investimento só com número medido, fonte e limitação"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Fabrício Júnio Almeida Dias" }]
 requires-python = ">=3.12"
-dependencies = [
-    "langgraph>=0.2",
-    "langchain-core>=0.3",
-    "langchain-google-genai>=2.0",
-    "langfuse>=3.0",
-]
+dependencies = ["langgraph>=1.0"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0", "ruff>=0.6"]
-# Extras do rastro. Ficam separados porque o agente responde sem eles, e quem
-# so quer rodar a suite nao precisa baixar o agente do Datadog.
-rastro = ["ddtrace>=3.0", "python-dotenv>=1.0"]
+# O agente roda sem nenhum destes: sem modelo ele transcreve o fato, e sem rastro
+# ele só não registra.
+modelo = ["langchain-google-genai>=3.0"]
+rastro = ["langfuse>=4.0", "ddtrace>=3.0"]
+mcp = ["mcp>=2.0"]
+dev = ["langfuse>=4.0", "mcp>=2.0", "mypy>=1.11", "pytest>=8", "pytest-cov>=5", "ruff>=0.6"]
 
-# Sem isto, o setuptools acha duas raizes no diretorio (cautela e testes) e se
-# recusa a construir. Declarar o pacote e mais honesto que mover a pasta de
-# teste para dentro do codigo so para agradar a descoberta automatica.
+[project.scripts]
+cautela = "cautela.interface.linha_de_comando:main"
+
+[project.urls]
+"Repositório" = "https://github.com/fabriciojunio/cautela"
+"Resultados" = "https://fabriciojunio.github.io/cautela/"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
 [tool.setuptools.packages.find]
 include = ["cautela*"]
+
+[tool.setuptools.package-data]
+cautela = ["dados/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["testes"]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["cautela", "avaliacao"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 95
+show_missing = true
+skip_covered = true
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+packages = ["cautela", "avaliacao"]
+
+[[tool.mypy.overrides]]
+module = ["langfuse.*", "ddtrace.*", "langchain_google_genai.*", "mcp.*"]
+ignore_missing_imports = true
 
 [tool.ruff]
 line-length = 100
 target-version = "py312"
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "UP", "B", "SIM"]
-ignore = ["E501"]
+select = ["E", "F", "I", "UP", "B", "SIM", "S", "RUF"]
+ignore = ["E501", "RUF001", "RUF002", "RUF003"]
 
-[tool.pytest.ini_options]
-testpaths = ["testes"]
+[tool.ruff.lint.per-file-ignores]
+"testes/*" = ["S101", "S105", "S106"]

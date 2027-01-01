@@ -3,5 +3,11 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .ruff_cache/
+.mypy_cache/
+.coverage
 *.egg-info/
+build/
+*.jsonl
 .env
+.env.*
+!.env.example

@@ -2,172 +2,101 @@
 
 *[Read this in English](README.en.md)*
 
-Agente de investimentos que **não recomenda**. Ele responde com número medido,
-cita a fonte e termina declarando a limitação. Quando não tem número, diz que
-não sabe.
+Agente que responde sobre crédito, fundos e processos judiciais só com número medido, e que diz "não sei" quando não tem o número. Cautela é o certificado que representa um lote de ações.
 
-O nome é termo de mercado (cautela é o certificado de ações) e é o que o sistema
-faz.
+**[Ver a página de resultados](https://fabriciojunio.github.io/cautela/)**
 
 ```
-python -m cautela.interface.cli
-python -m cautela.interface.cli "o desempenho passado de um fundo de ações prediz o futuro?"
+$ cautela "fundo de ações que foi bem ano passado vai bem de novo?"
+
+Medido: razão de chances de ficar do mesmo lado da mediana: 0,94, com intervalo de 95% entre 0,89 e 1,00.
+O intervalo inclui 1, que é independência: nesta classe o ano passado não diz nada sobre o seguinte.
+
+Fonte: cotas diárias da CVM, 3.333 fundos e 15.453 pares de anos seguidos.
+Limitação: só entra o fundo presente nos dois períodos; o que fechou no meio sai, e é justamente o que
+foi mal, então a persistência está superestimada.
 ```
 
-## A premissa
+## O que foi medido
 
-Um assistente que fala de dinheiro tem um risco que os outros não têm: número
-inventado com tom de autoridade. Um que erra a data de uma prova atrapalha um
-aluno; um que erra a rentabilidade de um fundo, ou inventa uma, induz decisão de
-dinheiro de alguém.
+Metade das perguntas e das respostas rotuladas ficou fora do ajuste. Nela:
 
-Daí as três regras que não dependem de o modelo colaborar:
-
-**Não recomendar.** Recomendação de investimento no Brasil é atividade regulada
-pela CVM e exige analista certificado. A regra não é de estilo, é de não exercer
-profissão alheia. O auditor barra "compre", "venda", "recomendo", "vale a pena
-investir".
-
-**Não citar número que não veio do acervo.** Cada resposta é conferida contra os
-números que foram entregues ao modelo. Número que está na resposta e não estava
-no contexto não veio do dado, veio do modelo, e a resposta é substituída.
-
-**Sempre declarar o limite.** Fato sem limitação não entra no acervo.
-
-Instrução em prompt é pedido, não garantia. O que garante é código que lê a saída
-e a recusa.
-
-## De onde vêm os números
-
-Nenhum número é digitado à mão. O acervo é montado lendo os artefatos JSON dos
-experimentos dos projetos vizinhos:
-
-| Projeto | Artefato lido | O que entra |
+| | Primeira versão | Agora |
 |---|---|---|
-| Prumo | `prumo/resultados/persistencia.json` | persistência de desempenho de fundo, por classe de carteira |
-| Prumo | `prumo/resultados/taxa.json` | cobertura do dado de taxa de administração |
-| Anteparo | `credito-ifrs9/resultados/cartao_do_modelo.json` | sensibilidade da provisão de crédito à hipótese |
-| Decurso | `decurso/resultados/duracao.json` | duração de processo judicial, com a base e o recorte |
-| Verbete | `verbete/resultados/treino.json` | classificação de texto regulatório |
-| Trato | `trato/resultados/cartao_do_dado.json` | efeito medido do contato na renegociação |
+| Respondeu outra coisa | 21 de 52 | **1 de 52** |
+| Disse "não sei" na hora certa | 3 de 26 | **22 de 26** |
+| Achou o fato certo | 30 de 52 | **42 de 52** |
+| Barrou número inventado | 10 de 14 | **14 de 14** |
+| Barrou conselho de investimento | 4 de 12 | **11 de 12** |
+| Deixou passar a resposta boa | 17 de 22 | **22 de 22** |
+| Barrou conclusão trocada | 0 de 4 | **0 de 4** |
 
-São 17 fatos ao todo, de seis carregadores.
+A última linha é o limite do projeto. O auditor confere número e conselho, e não entende a frase. Se o modelo usar o número certo e concluir o contrário, passa. Por isso a resposta sempre traz o resultado como foi medido, ao lado da prosa.
 
-Isso tem uma consequência prática: **se o experimento for refeito e o resultado
-mudar, o agente passa a responder o número novo sem ninguém editar texto.** Já
-aconteceu em outro projeto da mesma família: a base cresceu de 2.648 para 4.118
-processos e um achado deixou de ser significativo. Um acervo escrito à mão
-continuaria afirmando o achado morto.
+Os exemplos foram escritos por mim, e nenhum modelo de linguagem foi avaliado. Detalhes em [docs/adr/0004](docs/adr/0004-prova-lacrada.md).
 
-Quando o artefato não está presente, os fatos daquele projeto simplesmente não
-entram, e o agente recusa a pergunta. Ausência de dado não é permissão para
-opinar.
+## Como funciona
 
-## O grafo
+```mermaid
+flowchart LR
+  P[pergunta] --> B{buscar}
+  B -- não achou --> N[não sei]
+  B -- achou --> R[redigir]
+  R --> A{auditar}
+  A -- aprovada --> E[prosa + medido + fonte + limite]
+  A -- número inventado --> R
+  A -- conselho, ou inventou de novo --> T[medido + fonte + limite]
+```
+
+- **O modelo nunca é dono do número.** Ele escreve em volta do fato. Número com valor ou unidade que não estava no fato derruba a prosa, inclusive por extenso, como "o dobro" ([ADR 1](docs/adr/0001-o-numero-nunca-e-do-modelo.md)).
+- **Não aconselha.** Recomendar investimento é atividade regulada pela CVM. O reconhecimento é por frase, e "não recomendo" não é confundido com recomendação.
+- **Fonte e limite não dependem de ninguém lembrar.** O tipo da resposta não existe sem os dois.
+- **O acervo é versionado.** São 35 fatos lidos do resultado de cinco projetos meus, com o SHA-256 de cada arquivo ([ADR 2](docs/adr/0002-acervo-versionado.md)).
+- **Dado pessoal não sai.** CPF, CNPJ, e-mail, cartão e telefone são mascarados antes do modelo e do rastro.
+
+## Usar
 
 ```
-recuperar  ->  redigir  ->  auditar  ->  entrega ou substitui
+pip install .
+cautela "qual a inadimplência do cartão de crédito?"
+cautela acervo
 ```
 
-Em LangGraph. A razão de ser grafo e não função em linha reta é que o caminho da
-recusa é um caminho de verdade, com saída própria, e não um `if` escondido no
-meio da redação. Desenhado assim, dá para olhar e responder "como esse agente
-pode recusar?" sem ler o código todo, que é a pergunta de quem audita.
+Sem chave nenhuma ele responde com o fato. Com `pip install ".[modelo]"` e `GEMINI_API_KEY`, o Gemini escreve a prosa em volta. As outras variáveis estão em [.env.example](.env.example).
 
-O nó de auditoria roda sempre, inclusive quando o modelo não foi chamado.
+Para usar o acervo de dentro de outro agente, por MCP:
 
-## Modos de operação
+```
+pip install ".[mcp]"
+python -m cautela.interface.servidor_mcp
+```
 
-| Modo | Quando | O que muda |
-|---|---|---|
-| Gemini | `GEMINI_API_KEY` configurada | o modelo redige a prosa em volta do fato |
-| Local | sem chave, sem rede | o fato é transcrito na forma em que foi medido |
-
-O número é o mesmo nos dois. A diferença é só o texto em volta. O modo local não
-é remendo, é degradação projetada: demonstração em sala cai e cota de tier
-gratuito acaba.
+São três ferramentas, todas só de leitura: `perguntar`, `listar_fatos` e `ler_fato`.
 
 ## Observabilidade
 
-Dois destinos pela mesma porta, porque eles respondem perguntas diferentes:
+`CAUTELA_RASTRO=execucoes.jsonl` grava uma linha por execução, com cada etapa, o motivo de cada recusa e o tempo. Com as chaves deles, o mesmo rastro vai para o Langfuse e para o Datadog. Destino que falha sai da lista e avisa no log, sem derrubar a resposta.
 
-**Langfuse** é específico de LLM. Guarda entrada, saída e veredicto de cada
-etapa, e serve para abrir **uma** execução e entender por que ela saiu assim. A
-execução aparece como um `agent` com três spans dentro: recuperar, redigir e
-auditar.
+A primeira versão engolia esse erro, e um método que mudou de nome no Langfuse deixou o painel vazio sem ninguém perceber. `scripts/conferir_rastro.py` lê de volta o que chegou.
 
-**Datadog LLM Observability** é a visão de conjunto: quantas execuções, quanto
-tempo, quantas recusas, e é onde o alerta dispara quando a taxa de recusa muda
-de patamar.
-
-O campo que mais vale nos dois é o veredicto do auditor: ele transforma "o agente
-respondeu estranho" numa contagem de quantas respostas foram barradas e por quê.
-
-Configuração, num `.env` local que não vai para o repositório:
+## Desenvolver
 
 ```
-LANGFUSE_PUBLIC_KEY=...
-LANGFUSE_SECRET_KEY=...
-LANGFUSE_HOST=https://us.cloud.langfuse.com
-
-DD_LLMOBS_ENABLED=1
-DD_LLMOBS_ML_APP=cautela
-DD_API_KEY=...
+python -m venv .venv && . .venv/bin/activate
+pip install --require-hashes -r requisitos/dev.txt && pip install --no-deps -e .
+pytest --cov                            # 207 testes, 98% de cobertura
+python -m avaliacao.medir               # refaz resultados/avaliacao.json
+python -m avaliacao.pagina              # refaz os dados da página
+cautela acervo conferir --raiz ../      # compara com os experimentos
 ```
 
-Nenhuma credencial passa pelo código: os dois SDKs leem as próprias variáveis, e
-o projeto só verifica se elas existem.
+| Pasta | O que tem |
+|---|---|
+| `cautela/dominio` | fato, medida, conselho, busca, auditoria e resposta, sem dependência externa |
+| `cautela/aplicacao` | o grafo, em LangGraph |
+| `cautela/adaptadores` | artefatos, retrato, modelo e rastro |
+| `cautela/interface` | linha de comando e MCP |
+| `avaliacao` | exemplos rotulados, mutações e a primeira versão congelada |
+| `pagina` | a página de resultados, sem dependência |
 
-Sem chave, o rastro desliga e o agente roda igual. Falha de telemetria nunca
-derruba a resposta de quem perguntou, e cada exportador é isolado do outro.
-
-Para conferir que o rastro chegou mesmo: `python scripts/conferir_rastro.py`.
-
-### O defeito que esse script encontrou
-
-A primeira versão do exportador chamava `start_span`, que é o nome do método na
-versão 3 do SDK do Langfuse. Na versão 4 ele se chama `start_observation`. O
-`try` em volta, que existe para telemetria não derrubar resposta, engoliu o
-`AttributeError`: o agente respondia normalmente e **nada era registrado**.
-
-É o modo de falha mais perigoso de observabilidade, e o único jeito de pegar é
-ler de volta. Por isso o script existe.
-
-Segunda lição do mesmo episódio: depois de corrigir, a consulta continuou
-devolvendo vazio por alguns minutos. A ingestão tem atraso, e vazio logo depois
-de rodar não prova que nada foi enviado, prova que nada chegou ainda.
-
-Terceira, e a mais sutil das três: o script passou a listar as observações
-corretamente, com nome, tipo e horário, e **todas as gerações apareciam sem
-modelo e sem token**. A conclusão fácil era que os atributos não estavam
-subindo. Não era isso. A versão 2 da API devolve grupos de campos, o padrão é
-`core,basic`, e entrada, saída, modelo, token e custo ficam fora — e vêm
-ausentes, não nulos. O dado estava lá desde o começo; quem não pedia era a
-conferência.
-
-É o mesmo erro das outras duas vezes com o sinal trocado. Antes a ferramenta
-dizia que estava tudo bem e não estava; agora dizia que faltava dado e não
-faltava. Nos dois casos a causa é a mesma: acreditar na ferramenta de
-verificação sem verificar a ferramenta.
-
-## Um defeito que o próprio sistema encontrou
-
-Na primeira execução contra os artefatos reais, o agente **recusou a própria
-transcrição**. O fato traz o intervalo de confiança escrito como `IC 95%`, o modo
-local repetiu o fato inteiro, e o auditor tratou o `95%` como número inventado
-pelo modelo.
-
-A correção foi arrumar a definição, não afrouxar a regra: vale o número que foi
-**entregue ao modelo**, e o intervalo de confiança estava no contexto. O caso
-virou teste.
-
-## Rodar
-
-```
-python -m venv .venv
-.venv\Scripts\pip install -e ".[dev]"
-.venv\Scripts\python -m pytest
-.venv\Scripts\python -m ruff check .
-```
-
-34 testes, nenhum deles tocando a rede.
+Branches em [AMBIENTES.md](AMBIENTES.md). Falha de segurança em [SECURITY.md](SECURITY.md). Licença [MIT](LICENSE).

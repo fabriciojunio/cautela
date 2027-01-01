@@ -1,149 +1,183 @@
-"""Observabilidade do agente: Langfuse e Datadog, pela mesma porta.
+"""Observabilidade do agente: arquivo local, Langfuse e Datadog, pela mesma porta.
 
-Por que rastro e nao so log: a unidade que interessa num agente nao e a linha, e
-a execucao inteira. Uma pergunta aciona recuperacao, redacao e auditoria, e o
-que explica um resultado ruim e a sequencia. Log de texto corrido obriga quem
-investiga a remontar isso na mao.
+A unidade que interessa num agente não é a linha de log, é a execução inteira:
+uma pergunta aciona busca, redação e auditoria, e o que explica um resultado ruim
+é a sequência.
 
-Por que dois destinos: eles respondem perguntas diferentes, e e assim que as
-duas ferramentas aparecem juntas em empresa de verdade.
+- **Arquivo** (JSONL) funciona sem conta nenhuma e serve para medir em lote.
+- **Langfuse** abre uma execução e mostra por que ela saiu assim.
+- **Datadog** dá a visão de conjunto e dispara alerta quando a recusa muda.
 
-- **Langfuse** e especifico de LLM. Guarda entrada, saida e veredicto de cada
-  etapa, e serve para abrir UMA execucao e entender por que ela saiu assim.
-- **Datadog** e observabilidade geral com modulo de LLM. Serve para a visao de
-  conjunto e para o alerta disparar quando a taxa de recusa muda de patamar.
-
-Nenhuma credencial passa por este modulo. Os dois SDKs leem as proprias
-variaveis de ambiente, e aqui so se verifica a PRESENCA delas. Ler o valor para
-repassar adiante seria mais uma copia de segredo em memoria sem necessidade.
-
-**Sem chave, o rastro desliga e o agente roda igual.** Falha de telemetria nunca
-derruba a resposta de quem perguntou: cada exportador e isolado.
+Falha de telemetria nunca derruba a resposta, e também não some: a primeira
+versão engolia o erro, e um método que mudou de nome no SDK deixou o painel vazio
+sem ninguém saber. Agora o destino que falha sai da lista e avisa no log.
 """
 
 from __future__ import annotations
 
-import contextlib
+import json
+import logging
 import os
+from collections.abc import Callable, Mapping, Sequence
+from datetime import UTC, datetime
+from pathlib import Path
+from time import perf_counter
 from typing import Any, Protocol
+
+from cautela.dominio.privacidade import mascarar
+from cautela.dominio.resposta import Resposta
+
+_log = logging.getLogger("cautela.rastro")
 
 
 class Rastro(Protocol):
-    def evento(self, nome: str, **dados: Any) -> None: ...
-    def encerrar(self, **dados: Any) -> None: ...
+    def abrir(self, pergunta: str) -> None: ...
+    def etapa(self, nome: str, **dados: Any) -> None: ...
+    def fechar(self, resposta: Resposta | None) -> None: ...
+
+
+def resumo(resposta: Resposta | None) -> dict[str, Any]:
+    """O que vale registrar de uma resposta. Vazio quer dizer que a execução quebrou."""
+    if resposta is None:
+        return {"quebrou": True}
+    return {
+        "sabe": resposta.sabe,
+        "fatos": [f.chave for f in resposta.fatos],
+        "origem": resposta.origem.value,
+        "avisa_conselho": resposta.avisa_conselho,
+        "recusas": [v.falha.value for v in resposta.recusas if v.falha],
+    }
 
 
 class RastroNulo:
-    """Usado quando nenhum destino esta configurado. Nao faz nada, de proposito."""
+    """Usado quando nenhum destino está configurado."""
 
-    def evento(self, nome: str, **dados: Any) -> None:
-        return None
+    def abrir(self, pergunta: str) -> None: ...
+    def etapa(self, nome: str, **dados: Any) -> None: ...
+    def fechar(self, resposta: Resposta | None) -> None: ...
 
-    def encerrar(self, **dados: Any) -> None:
-        return None
+
+class RastroEmArquivo:
+    """Uma linha JSON por execução."""
+
+    def __init__(self, destino: Path) -> None:
+        self._destino = destino
+        self._linha: dict[str, Any] = {}
+        self._inicio = 0.0
+
+    def abrir(self, pergunta: str) -> None:
+        self._inicio = perf_counter()
+        self._linha = {
+            "em": datetime.now(UTC).isoformat(timespec="milliseconds"),
+            "pergunta": mascarar(pergunta),
+            "etapas": [],
+        }
+
+    def etapa(self, nome: str, **dados: Any) -> None:
+        self._linha["etapas"].append({"etapa": nome, **dados})
+
+    def fechar(self, resposta: Resposta | None) -> None:
+        self._linha |= resumo(resposta)
+        self._linha["milissegundos"] = round((perf_counter() - self._inicio) * 1000, 2)
+        self._destino.parent.mkdir(parents=True, exist_ok=True)
+        with self._destino.open("a", encoding="utf-8", newline="\n") as arquivo:
+            arquivo.write(json.dumps(self._linha, ensure_ascii=False) + "\n")
 
 
 class RastroLangfuse:
-    """Uma span por etapa, penduradas numa span de execucao."""
+    """Uma observação por etapa, dentro de uma observação de execução."""
 
-    def __init__(self, pergunta: str) -> None:
+    def __init__(self) -> None:
         from langfuse import Langfuse
 
-        # Sem argumento: o cliente le LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY e
-        # LANGFUSE_HOST do ambiente.
-        #
-        # `start_observation` e nao `start_span`: na versao 4 do SDK o metodo
-        # mudou de nome. O tipo da observacao e declarado em `as_type`, e o
-        # agente e um "agent" com etapas dentro, que e como o painel agrupa.
+        # Sem argumento: o cliente lê as próprias variáveis de ambiente.
         self._cliente = Langfuse()
-        self._span = self._cliente.start_observation(
-            name="cautela.responder", as_type="agent", input={"pergunta": pergunta}
+        self._execucao: Any = None
+
+    def abrir(self, pergunta: str) -> None:
+        self._execucao = self._cliente.start_observation(
+            name="cautela.responder", as_type="agent", input={"pergunta": mascarar(pergunta)}
         )
 
-    def evento(self, nome: str, **dados: Any) -> None:
-        filho = self._span.start_observation(name=nome, as_type="span", input=dados)
-        filho.end()
+    def etapa(self, nome: str, **dados: Any) -> None:
+        self._execucao.start_observation(name=nome, as_type="span", output=dados).end()
 
-    def encerrar(self, **dados: Any) -> None:
-        self._span.update(output=dados or None)
-        self._span.end()
-        # Em processo curto, como a linha de comando, o envio em segundo plano
-        # nao tem tempo de sair. Sem este flush o rastro some sem erro nenhum.
+    def fechar(self, resposta: Resposta | None) -> None:
+        self._execucao.update(output=resumo(resposta))
+        self._execucao.end()
+        # Em processo curto o envio em segundo plano não tem tempo de sair.
         self._cliente.flush()
 
 
 class RastroDatadog:
-    """Fluxo de trabalho no modulo de LLM Observability do Datadog."""
+    """Fluxo de trabalho no módulo de LLM Observability."""
 
-    def __init__(self, pergunta: str) -> None:
+    def __init__(self, aplicacao: str = "cautela") -> None:
         from ddtrace.llmobs import LLMObs
 
-        self._llmobs = LLMObs
-        # `agentless_enabled` porque nao ha agente local: num processo de linha
-        # de comando e no CI, o SDK precisa falar direto com a API. As demais
-        # configuracoes vem do ambiente, inclusive a credencial.
-        LLMObs.enable(
-            ml_app=os.environ.get("DD_LLMOBS_ML_APP", "cautela"),
-            agentless_enabled=True,
-        )
-        self._contexto = LLMObs.workflow(name="cautela.responder")
-        self._span = self._contexto.__enter__()
-        LLMObs.annotate(span=self._span, input_data=pergunta)
+        self._llmobs: Any = LLMObs
+        # Sem agente local: em linha de comando e no CI, o SDK fala direto com a API.
+        LLMObs.enable(ml_app=aplicacao, agentless_enabled=True)
+        self._contexto: Any = None
+        self._execucao: Any = None
 
-    def evento(self, nome: str, **dados: Any) -> None:
+    def abrir(self, pergunta: str) -> None:
+        self._contexto = self._llmobs.workflow(name="cautela.responder")
+        self._execucao = self._contexto.__enter__()
+        self._llmobs.annotate(span=self._execucao, input_data=mascarar(pergunta))
+
+    def etapa(self, nome: str, **dados: Any) -> None:
         with self._llmobs.task(name=nome) as filho:
             self._llmobs.annotate(span=filho, metadata={k: str(v) for k, v in dados.items()})
 
-    def encerrar(self, **dados: Any) -> None:
-        self._llmobs.annotate(span=self._span, output_data=str(dados.get("resposta", "")))
+    def fechar(self, resposta: Resposta | None) -> None:
+        self._llmobs.annotate(span=self._execucao, output_data=json.dumps(resumo(resposta)))
         self._contexto.__exit__(None, None, None)
         self._llmobs.flush()
 
 
 class RastroComposto:
-    """Encaminha para todos os destinos ativos, isolando a falha de cada um."""
+    """Encaminha para todos os destinos e tira da lista o que falhar."""
 
-    def __init__(self, destinos: list[Any]) -> None:
-        self._destinos = destinos
+    def __init__(self, destinos: Sequence[Rastro]) -> None:
+        self._destinos = list(destinos)
 
-    def evento(self, nome: str, **dados: Any) -> None:
-        for d in self._destinos:
+    def _em_cada(self, acao: Callable[[Rastro], None]) -> None:
+        for destino in tuple(self._destinos):
             try:
-                d.evento(nome, **dados)
-            except Exception:  # noqa: BLE001
-                continue
+                acao(destino)
+            except Exception as erro:
+                self._destinos.remove(destino)
+                _log.warning("%s parou: %r", type(destino).__name__, erro)
 
-    def encerrar(self, **dados: Any) -> None:
-        for d in self._destinos:
-            try:
-                d.encerrar(**dados)
-            except Exception:  # noqa: BLE001
-                continue
+    def abrir(self, pergunta: str) -> None:
+        self._em_cada(lambda d: d.abrir(pergunta))
 
+    def etapa(self, nome: str, **dados: Any) -> None:
+        self._em_cada(lambda d: d.etapa(nome, **dados))
 
-def langfuse_ligado() -> bool:
-    """Presenca das variaveis, sem ler o conteudo delas."""
-    return "LANGFUSE_PUBLIC_KEY" in os.environ and "LANGFUSE_SECRET_KEY" in os.environ
+    def fechar(self, resposta: Resposta | None) -> None:
+        self._em_cada(lambda d: d.fechar(resposta))
 
 
-def datadog_ligado() -> bool:
-    return "DD_API_KEY" in os.environ and os.environ.get("DD_LLMOBS_ENABLED") == "1"
+def do_ambiente(ambiente: Mapping[str, str] = os.environ) -> Rastro:
+    """Liga só os destinos configurados por inteiro.
 
+    A chave do Datadog sozinha não basta: ela costuma estar na máquina corporativa
+    toda, e telemetria ligada por acidente manda dado para um painel sem dono.
+    """
+    fabricas: list[Callable[[], Rastro]] = []
+    if arquivo := ambiente.get("CAUTELA_RASTRO"):
+        fabricas.append(lambda: RastroEmArquivo(Path(arquivo)))
+    if ambiente.get("LANGFUSE_PUBLIC_KEY") and ambiente.get("LANGFUSE_SECRET_KEY"):
+        fabricas.append(RastroLangfuse)
+    if ambiente.get("DD_API_KEY") and ambiente.get("DD_LLMOBS_ENABLED") == "1":
+        fabricas.append(lambda: RastroDatadog(ambiente.get("DD_LLMOBS_ML_APP", "cautela")))
 
-def abrir(pergunta: str) -> Rastro:
-    destinos: list[Any] = []
-
-    # Falha ao abrir um destino, por rede ou por credencial errada, nao pode
-    # impedir o outro nem a resposta. Daqui para a frente o agente roda igual,
-    # com menos telemetria.
-    if langfuse_ligado():
-        with contextlib.suppress(Exception):
-            destinos.append(RastroLangfuse(pergunta))
-
-    if datadog_ligado():
-        with contextlib.suppress(Exception):
-            destinos.append(RastroDatadog(pergunta))
-
-    if not destinos:
-        return RastroNulo()
-    return RastroComposto(destinos)
+    destinos: list[Rastro] = []
+    for fabrica in fabricas:
+        try:
+            destinos.append(fabrica())
+        except Exception as erro:
+            _log.warning("destino de rastro não abriu: %r", erro)
+    return RastroComposto(destinos) if destinos else RastroNulo()

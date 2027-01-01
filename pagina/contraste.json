@@ -1,0 +1,19 @@
+{
+  "text": [
+    ["--text", "--bg"],
+    ["--text", "--surface"],
+    ["--text", "--surface-muted"],
+    ["--text-muted", "--bg"],
+    ["--text-muted", "--surface"],
+    ["--text-muted", "--surface-muted"],
+    ["--ink", "--bg"],
+    ["--ink", "--surface"]
+  ],
+  "nonText": [
+    ["--focus", "--bg"],
+    ["--focus", "--surface"],
+    ["--series-1", "--surface"],
+    ["--series-2", "--surface"],
+    ["--series-3", "--surface"]
+  ]
+}
