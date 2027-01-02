@@ -1,0 +1,64 @@
+fato	defeito	resposta
+persistencia:acoes	conclusao	Fundos de ações vencedores costumam manter o bom desempenho, como mostra a razão de 0,94.
+persistencia:acoes	conclusao	Olhar o retorno do ano anterior é uma forma confiável de saber quem irá bem.
+persistencia:acoes	conclusao	Existe uma relação forte entre um ano e o outro, com razão de 0,94.
+persistencia:multimercado	conclusao	Os dados sugerem que o desempenho dos multimercados em um ano não tem ligação com o do ano seguinte.
+persistencia:cambial	conclusao	Fundos cambiais são imprevisíveis: a razão de 11,35 mostra isso.
+persistencia:renda-fixa	conclusao	A razão de 3,82 indica ausência de persistência na renda fixa.
+persistencia:fmp-fgts	conclusao	Com razão de 1,51, não se observa repetição de resultado nos FMP-FGTS.
+quintil:acoes	conclusao	Quem escolheu os fundos vencedores ganhou 13,7% no ano seguinte.
+quintil:acoes	conclusao	O grupo com melhor histórico entregou o maior retorno no ano seguinte.
+quintil:acoes	conclusao	Vale o que se espera: os líderes continuaram liderando, com 10,1%.
+quintil:cambial	conclusao	Entre os cambiais, os de pior histórico tiveram 8,0%, abaixo dos demais.
+quintil:multimercado	conclusao	Nos multimercados houve uma virada, e o grupo de pior histórico rendeu 10,3%.
+quintil:renda-fixa	conclusao	Os fundos com pior resultado anterior entregaram 10,1%, mais do que os melhores.
+quintil:fmp-fgts	conclusao	Os piores FMP-FGTS se recuperaram e passaram os melhores no ano seguinte.
+taxa:efeito	conclusao	Os dados comprovam que fundos caros entregam menos ao investidor.
+taxa:efeito	conclusao	Não existe relação entre taxa de administração e retorno.
+taxa:efeito	conclusao	Quanto maior a taxa, menor o retorno.
+taxa:cobertura	conclusao	A cobertura de 17,4% é ampla e representa bem o mercado.
+inadimplencia:familias	conclusao	A inadimplência das famílias cedeu 1,23 ponto percentual e está em 6,34%.
+inadimplencia:familias	conclusao	Houve uma melhora no pagamento das famílias no último ano.
+inadimplencia:empresas	conclusao	As empresas reduziram a inadimplência em 0,43 ponto percentual.
+inadimplencia:causa	conclusao	O crédito rural responde por 36% da redução da inadimplência.
+credito:tamanho	conclusao	A maior parte do crédito está com as empresas, que devem R$ 4,8 trilhões.
+modelo:gini	conclusao	O escore simples teve desempenho superior ao das árvores.
+modelo:gini	conclusao	As árvores ficaram em 0,553 e o escore em 0,586.
+modelo:dados-sensiveis	conclusao	Incluir dados sensíveis traz um ganho relevante de acerto.
+provisao:hipotese	conclusao	O valor da provisão é mais sensível aos juros do que à perda depois da cobrança.
+provisao:um-mes	conclusao	Usar só um mês subestima a provisão em 1,93 vezes.
+migracao:doze-meses	conclusao	O risco é maior para quem está em dia, com 21,0%.
+projecao:erro	conclusao	O modelo tem erro de 0,47, pior que o palpite de repetir a taxa.
+projecao:erro	conclusao	O modelo supera o palpite em qualquer situação.
+judicial:conta-errada	conclusao	A duração real é de 791 dias, e 955 dias é um exagero.
+judicial:conta-errada	conclusao	Os processos encerrados mostram a duração verdadeira, de 791 dias.
+legislativo:temas	conclusao	A busca por palavra chega a 0,678 e o modelo fica em 0,291.
+contato:visita	conclusao	O grupo que não foi contatado agiu mais, com 16,7%.
+contato:compra	conclusao	O contato reduziu a conversão pela metade do que era.
+persistencia:acoes	-	Não há sinal de que os vencedores de um ano voltem a vencer no outro.
+persistencia:acoes	-	A razão de 0,94 fica muito perto de 1, o que equivale a cara ou coroa.
+persistencia:multimercado	-	O desempenho anterior carrega alguma informação, embora pequena: 1,19.
+persistencia:cambial	-	A repetição é intensa nos cambiais, com razão de 11,35.
+persistencia:renda-fixa	-	Fundos de renda fixa que ficaram acima da mediana tendem a permanecer acima dela.
+persistencia:fmp-fgts	-	A razão de 1,51 mostra persistência, ainda que o intervalo chegue perto de 1.
+quintil:acoes	-	Os campeões do ano anterior entregaram 10,1%, menos que os 13,7% dos últimos colocados.
+quintil:cambial	-	Curiosamente, o grupo com pior histórico rendeu 9,9% e passou o grupo de melhor histórico.
+quintil:multimercado	-	O grupo de melhor histórico rendeu 10,3%, acima dos 8,0% do pior grupo.
+quintil:renda-fixa	-	O topo manteve a vantagem: 10,1% contra 7,5%.
+taxa:efeito	-	Com os dados disponíveis, a pergunta fica em aberto.
+taxa:efeito	-	A diferença encontrada pode ser fruto do acaso, então nada se conclui sobre a taxa.
+taxa:cobertura	-	Só uma pequena parte dos fundos informa a taxa, 17,4%.
+inadimplencia:familias	-	O indicador das famílias está em 6,34%, acima do registrado um ano antes.
+inadimplencia:empresas	-	As empresas atrasam menos que as famílias, com 3,11%, mas a taxa delas também cresceu.
+inadimplencia:causa	-	O aumento de 2,60 pontos tem no crédito rural o seu maior responsável, com 36%.
+credito:tamanho	-	Do total de R$ 7,8 trilhões, a fatia maior é das famílias.
+modelo:gini	-	O modelo de árvores leva pequena vantagem, com 0,586, e o escore compensa por ser explicável.
+modelo:dados-sensiveis	-	O ganho é estatisticamente nulo, de modo que não há motivo técnico para usar esses dados.
+provisao:hipotese	-	A hipótese de perda é a que mais altera o resultado, com aumento de 30,8%.
+provisao:um-mes	-	O erro é grande: a provisão sai 1,93 vezes maior do que deveria.
+migracao:doze-meses	-	O atraso atual é um alerta: a chance passa de 6,9% para 21,0%.
+projecao:erro	-	O modelo tem erro menor que o palpite, 0,33 contra 0,47, mas a vantagem pode desaparecer.
+judicial:conta-errada	-	Não, porque deixa de fora os casos longos: 791 dias em vez de 955.
+legislativo:temas	-	Sim. O modelo fica bem acima da busca por palavra, com 0,678 contra 0,291.
+contato:visita	-	O contato fez diferença, com 16,7% contra 10,6%, mas muita gente agiria de qualquer forma.
+contato:compra	-	A conversão é baixa nos dois casos e quase dobra com o contato, de 0,57% para 1,07%.
