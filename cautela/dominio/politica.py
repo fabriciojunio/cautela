@@ -1,12 +1,13 @@
 """As regras que valem independentemente do que o modelo responder.
 
 Instrução em prompt é pedido, não garantia. O que garante é código que lê a
-saída e a recusa. São duas conferências na prosa do modelo:
+saída e a recusa. São três conferências na prosa do modelo:
 
 - **não aconselhar**, em dominio/conselho.py;
-- **não citar número que não foi entregue**, em dominio/medida.py.
+- **não citar número que não foi entregue**, em dominio/medida.py;
+- **não concluir o contrário do número**, em dominio/conclusao.py.
 
-A terceira regra, declarar fonte e limite, não é conferida porque não é pedida
+A quarta regra, declarar fonte e limite, não é conferida porque não é pedida
 ao modelo: quem põe os dois na resposta é o tipo Resposta. Conferir se o modelo
 lembrou seria aceitar que ele pode esquecer.
 """
@@ -17,6 +18,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from enum import StrEnum
 
+from .conclusao import conclusao_trocada
 from .conselho import conselho_em
 from .fato import Fato
 from .medida import sem_lastro
@@ -35,6 +37,7 @@ SEM_FATO = (
 class Falha(StrEnum):
     CONSELHO = "conselho"
     NUMERO_SEM_LASTRO = "número sem lastro"
+    CONCLUSAO_TROCADA = "conclusão trocada"
     VAZIA = "resposta vazia"
 
 
@@ -67,4 +70,8 @@ def auditar(prosa: str, fatos: Sequence[Fato]) -> Veredicto:
         return Veredicto(
             Falha.NUMERO_SEM_LASTRO, ", ".join(dict.fromkeys(m.escrito for m in inventados))
         )
+
+    trocada = conclusao_trocada(prosa, fatos)
+    if trocada is not None:
+        return Veredicto(Falha.CONCLUSAO_TROCADA, trocada)
     return Veredicto()
