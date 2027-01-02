@@ -22,4 +22,4 @@ As mutações completam: cada fato vira uma resposta fiel, e doze operadores a e
 
 - `avaliacao.medir --conferir` roda na esteira e falha se o resultado publicado não for o do código.
 - Há pisos em `testes/test_avaliacao.py`. Mudança que derruba o acerto não entra.
-- Ajustar olhando a prova estraga a prova. Se acontecer, o certo é escrever exemplos novos.
+- Ajustar olhando a prova estraga a prova. Se acontecer, o certo é escrever exemplos novos. Aconteceu com a regra de conclusão, e o [ADR 5](0005-conclusao-conferida.md) conta o que a prova nova mostrou.

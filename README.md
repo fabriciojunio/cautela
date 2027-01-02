@@ -27,11 +27,20 @@ Metade das perguntas e das respostas rotuladas ficou fora do ajuste. Nela:
 | Disse "não sei" na hora certa | 3 de 26 | **22 de 26** |
 | Achou o fato certo | 30 de 52 | **42 de 52** |
 | Barrou número inventado | 10 de 14 | **14 de 14** |
-| Barrou conselho de investimento | 4 de 12 | **11 de 12** |
-| Deixou passar a resposta boa | 33 de 39 | **38 de 39** |
-| Barrou conclusão trocada | 0 de 23 | **0 de 23** |
+| Barrou conselho de investimento | 4 de 12 | **12 de 12** |
+| Deixou passar a resposta boa | 33 de 39 | **32 de 39** |
+| Barrou conclusão trocada | 0 de 23 | **22 de 23** |
 
-A última linha é o limite do projeto. O auditor confere número e conselho, e não entende a frase. Se o modelo usar o número certo e concluir o contrário, passa. Por isso a resposta sempre traz o resultado como foi medido, ao lado da prosa.
+### O número certo com a conclusão errada
+
+"Os campeões renderam mais: 13,7% contra 10,1%" só tem número verdadeiro, e está errado: 13,7% é dos piores. A última linha da tabela conta esse erro, e ela engana a favor do projeto, porque eu já conhecia os exemplos quando escrevi a regra. Com a regra congelada, escrevi outros 63:
+
+| Prova cega | Barrou a trocada | Aprovou a boa |
+|---|---|---|
+| Barra só a que reconhece como errada | 12 de 36 | 26 de 27 |
+| **Exige reconhecer a certa (em uso)** | **33 de 36** | **13 de 27** |
+
+Fiquei com a segunda. Prosa boa descartada vira o fato medido, que continua certo. Conclusão trocada que passa engana quem lê. A conta toda está em [docs/adr/0005](docs/adr/0005-conclusao-conferida.md).
 
 Os exemplos foram escritos por mim, e nenhum modelo de linguagem foi avaliado. Detalhes em [docs/adr/0004](docs/adr/0004-prova-lacrada.md).
 
@@ -44,11 +53,12 @@ flowchart LR
   B -- achou --> R[redigir]
   R --> A{auditar}
   A -- aprovada --> E[prosa + medido + fonte + limite]
-  A -- número inventado --> R
-  A -- conselho, ou inventou de novo --> T[medido + fonte + limite]
+  A -- inventou número ou não concluiu certo --> R
+  A -- conselho, ou errou de novo --> T[medido + fonte + limite]
 ```
 
 - **O modelo nunca é dono do número.** Ele escreve em volta do fato. Número com valor ou unidade que não estava no fato derruba a prosa, inclusive por extenso, como "o dobro" ([ADR 1](docs/adr/0001-o-numero-nunca-e-do-modelo.md)).
+- **A conclusão também é conferida.** Cada fato diz para que lado o número aponta e quem tem qual número. Prosa que não repete essa conclusão não sai.
 - **Não aconselha.** Recomendar investimento é atividade regulada pela CVM. O reconhecimento é por frase, e "não recomendo" não é confundido com recomendação.
 - **Fonte e limite não dependem de ninguém lembrar.** O tipo da resposta não existe sem os dois.
 - **O acervo é versionado.** São 35 fatos lidos do resultado de cinco projetos meus, com o SHA-256 de cada arquivo ([ADR 2](docs/adr/0002-acervo-versionado.md)).
@@ -84,7 +94,7 @@ A primeira versão engolia esse erro, e um método que mudou de nome no Langfuse
 ```
 python -m venv .venv && . .venv/bin/activate
 pip install --require-hashes -r requisitos/dev.txt && pip install --no-deps -e .
-pytest --cov                            # 207 testes, 98% de cobertura
+pytest --cov                            # 252 testes, 98% de cobertura
 python -m avaliacao.medir               # refaz resultados/avaliacao.json
 python -m avaliacao.pagina              # refaz os dados da página
 cautela acervo conferir --raiz ../      # compara com os experimentos

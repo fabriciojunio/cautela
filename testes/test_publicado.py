@@ -52,6 +52,33 @@ def test_tabela_de_resultado_confere(arquivo: str) -> None:
         ], nome
 
 
+CONCLUSAO = {
+    "README.md": ("Barra só a que", "**Exige reconhecer", ["cega"]),
+    "README.en.md": ("Blocks only what", "**Demands a", ["cega"]),
+    "docs/adr/0005-conclusao-conferida.md": (
+        "Barra só a que",
+        "Exige reconhecer",
+        ["conhecida", "cega"],
+    ),
+}
+
+
+@pytest.mark.parametrize("arquivo", CONCLUSAO)
+def test_tabela_da_conclusao_confere(arquivo: str) -> None:
+    texto = (RAIZ / arquivo).read_text(encoding="utf-8")
+    *comecos, provas = CONCLUSAO[arquivo]
+    for comeco, modo in zip(comecos, ("barra_a_errada", "exige_a_certa"), strict=True):
+        linha = next(x for x in texto.splitlines() if x.startswith(f"| {comeco}"))
+        medidas = [
+            MEDIDO["conclusao"][prova][modo][chave]
+            for prova in provas
+            for chave in ("barrou_trocada", "aprovou_boa")
+        ]
+        assert re.findall(r"\d+", linha) == [
+            str(m[c]) for m in medidas for c in ("certos", "total")
+        ]
+
+
 @pytest.mark.parametrize("arquivo", ["README.md", "README.en.md", "CHANGELOG.md"])
 def test_quantidade_de_fatos_confere(arquivo: str) -> None:
     texto = (RAIZ / arquivo).read_text(encoding="utf-8")

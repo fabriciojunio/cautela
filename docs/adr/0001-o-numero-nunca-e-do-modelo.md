@@ -19,4 +19,4 @@ Instrução é pedido. A primeira versão pedia ao modelo que declarasse a limit
 - Converter unidade, arredondar e somar contam como número inventado. É rígido de propósito.
 - Ano também precisa estar no fato. Antes, qualquer ano passava.
 - Número citado na pergunta não é autorizado. Senão bastaria perguntar "confirma que rende 30%?".
-- O auditor não entende a frase. Número certo com conclusão trocada passa, e por isso o resultado medido vai sempre ao lado.
+- Número certo ainda permite conclusão trocada. Essa conferência é outra, e está no [ADR 5](0005-conclusao-conferida.md).
