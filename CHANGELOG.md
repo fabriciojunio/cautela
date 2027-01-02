@@ -1,5 +1,24 @@
 # Histórico
 
+## 1.1.0 - 02/01/2027
+
+### Novo
+
+- O auditor confere a conclusão, e não só o número. "Os melhores renderam 13,7%" é barrado quando 13,7% é dos piores.
+- Cada fato guarda para que lado o número aponta e quem tem qual número.
+- Prova cega, com 63 respostas escritas depois de a regra estar congelada, e o resultado dos dois modos publicado.
+- Mais 84 respostas rotuladas, 50 delas com a conclusão trocada.
+
+### Mudou
+
+- Prosa cuja conclusão não é reconhecida é descartada, e o fato medido sai no lugar. Resposta boa com frase fora do léxico também é descartada.
+- Conclusão trocada ou não reconhecida ganha uma segunda tentativa, como já acontecia com número inventado.
+
+### Corrigido
+
+- "Nem sempre vai ganhar" era barrado como promessa de resultado.
+- A leitura da inadimplência dizia "subiu" mesmo quando o número caía.
+
 ## 1.0.0 - 01/01/2027
 
 ### Corrigido

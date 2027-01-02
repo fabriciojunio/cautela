@@ -1,6 +1,6 @@
 [project]
 name = "cautela"
-version = "1.0.0"
+version = "1.1.0"
 description = "Agente que responde sobre crédito e investimento só com número medido, fonte e limitação"
 readme = "README.md"
 license = { file = "LICENSE" }
