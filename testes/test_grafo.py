@@ -12,7 +12,7 @@ from cautela.dominio.fato import Fato
 from cautela.dominio.politica import AVISO_DE_CONSELHO, SEM_FATO, Falha
 from cautela.dominio.resposta import Origem, Resposta
 
-from .conftest import RedatorFalso
+from .conftest import RedatorFalso, fato
 
 PERGUNTA = "o desempenho passado de fundo de ações prediz o futuro?"
 
@@ -60,6 +60,15 @@ def test_numero_inventado_ganha_uma_segunda_chance(acervo: list[Fato]) -> None:
     assert redator.chamadas == 2
     assert resposta.origem is Origem.MODELO
     assert [v.falha for v in resposta.recusas] == [Falha.NUMERO_SEM_LASTRO]
+
+
+def test_conclusao_trocada_ganha_uma_segunda_chance() -> None:
+    base = [fato(sentido="repete=não")]
+    redator = RedatorFalso("O passado se repete: 0,94.", "O passado não se repete: 0,94.")
+    resposta = Agente(base, redator).responder(PERGUNTA)
+    assert redator.chamadas == 2
+    assert resposta.prosa == "O passado não se repete: 0,94."
+    assert [v.falha for v in resposta.recusas] == [Falha.CONCLUSAO_TROCADA]
 
 
 def test_modelo_teimoso_e_trocado_pelo_fato_e_nao_por_nao_sei(acervo: list[Fato]) -> None:

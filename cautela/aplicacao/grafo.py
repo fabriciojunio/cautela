@@ -153,7 +153,8 @@ class Agente:
             return "entregar"
         # Conselho não ganha segunda chance: modelo que aconselhou uma vez com
         # esta pergunta tende a aconselhar de novo, com outras palavras.
-        if veredicto.falha is Falha.NUMERO_SEM_LASTRO and estado["tentativas"] < TENTATIVAS:
+        corrigivel = veredicto.falha in (Falha.NUMERO_SEM_LASTRO, Falha.CONCLUSAO_TROCADA)
+        if corrigivel and estado["tentativas"] < TENTATIVAS:
             return "redigir"
         return "transcrever"
 
