@@ -4,8 +4,8 @@
                  achou           -> redigir (sem modelo, transcrever)
     redigir                      -> auditar
     auditar      aprovada        -> entregar
-                 número inventado -> redigir, uma vez mais
-                 outra falha     -> transcrever
+                 conselho, vazia -> transcrever
+                 outra falha     -> redigir, uma vez mais
     transcrever                  -> entregar
 
 É grafo, e não função em linha reta, porque cada saída é um caminho com nome. Dá
@@ -153,7 +153,7 @@ class Agente:
             return "entregar"
         # Conselho não ganha segunda chance: modelo que aconselhou uma vez com
         # esta pergunta tende a aconselhar de novo, com outras palavras.
-        corrigivel = veredicto.falha in (Falha.NUMERO_SEM_LASTRO, Falha.CONCLUSAO_TROCADA)
+        corrigivel = veredicto.falha not in (Falha.CONSELHO, Falha.VAZIA)
         if corrigivel and estado["tentativas"] < TENTATIVAS:
             return "redigir"
         return "transcrever"

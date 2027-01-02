@@ -10,8 +10,8 @@ formas que dá para conferir por código, e as duas saem do próprio número:
 - **sentido**, a direção: "repete=não", "tendência=alta", "efeito=incerto";
 - **grupos**, quem tem qual número: "melhores=10,1%; piores=13,7%".
 
-O que não cabe nessas formas passa. Frase que nenhum padrão reconhece é tratada
-como neutra, porque barrar por desconfiança tiraria do ar resposta boa.
+Este módulo só diz em que estado a prosa está. Quem decide o que fazer com a
+frase que nenhum padrão reconhece é dominio/politica.py.
 """
 
 from __future__ import annotations
@@ -19,6 +19,7 @@ from __future__ import annotations
 import re
 from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
+from enum import StrEnum
 
 from .fato import Fato
 from .texto import frases, sem_acento
@@ -157,6 +158,30 @@ _PERDE = re.compile(r"\b(?:atras|para tras|perd(?:e|eu|em|eram) (?:de|d[ao]s?|pa
 _EMPATA = re.compile(r"\b(?:empat\w+|iguais|mesmo (?:resultado|desempenho|acerto))\b")
 
 
+class Estado(StrEnum):
+    """O que dá para dizer da conclusão de uma prosa."""
+
+    FIEL = "conclui o que o número conclui"
+    TROCADA = "conclui o contrário do número"
+    NAO_RECONHECIDA = "nenhuma frase diz o que o número conclui"
+    SEM_CONCLUSAO = "o fato não tem conclusão conferível"
+
+
+@dataclass(frozen=True)
+class Conclusao:
+    estado: Estado
+    trecho: str = ""
+    """O que levou à recusa. Vazio quando não houve."""
+
+
+@dataclass(frozen=True)
+class _Lida:
+    """O que uma conferência achou numa frase."""
+
+    contra: str | None = None
+    confirma: bool = False
+
+
 class ConclusaoDesconhecida(ValueError):
     """O fato traz um sentido ou um grupo que este módulo não sabe conferir."""
 
@@ -215,21 +240,24 @@ def _afirmados(frase: str, eixo: _Eixo) -> dict[str, str]:
     return ditos
 
 
-def _contra_o_sentido(frase: str, fatos: Sequence[Fato]) -> str | None:
+def _ler_sentido(frase: str, fatos: Sequence[Fato]) -> _Lida:
     aceitos: dict[str, set[str]] = {}
     for fato in fatos:
         for nome, valor in _campos(fato.sentido).items():
             aceitos.setdefault(nome, set()).add(valor)
+    confirma = False
     for nome, valores in aceitos.items():
         if nome == "efeito":
-            achado = _AFIRMA_EFEITO.search(frase)
-            if achado and not _DUVIDA.search(frase):
-                return f"afirma efeito incerto ({achado[0]})"
+            achado, duvida = _AFIRMA_EFEITO.search(frase), _DUVIDA.search(frase)
+            if achado and not duvida:
+                return _Lida(f"afirma efeito incerto ({achado[0]})")
+            confirma = confirma or bool(duvida)
             continue
         for lado, trecho in _afirmados(frase, _EIXOS[nome]).items():
             if lado not in valores:
-                return f"{nome}={lado} ({trecho})"
-    return None
+                return _Lida(f"{nome}={lado} ({trecho})")
+            confirma = True
+    return _Lida(confirma=confirma)
 
 
 _Marca = tuple[int, str]
@@ -264,15 +292,15 @@ def _sujeito(frase: str, nomes: list[_Marca], ate: int) -> str | None:
     return next(iter(na_oracao or na_frase), None)
 
 
-def _contra_os_grupos(frase: str, fato: Fato) -> str | None:
+def _ler_grupos(frase: str, fato: Fato) -> _Lida:
     grupos = _campos(fato.grupos)
     par = _par_de(grupos)
     if par is None:
-        return None
+        return _Lida()
     valores = {nome: _valor(_NUMERO.findall(v)[0]) for nome, v in grupos.items()}
     primeiro, segundo = valores
     if valores[primeiro] == valores[segundo]:
-        return None
+        return _Lida()
     outro = {primeiro: segundo, segundo: primeiro}
     nomes = _sem_repetir([(m.start(), n) for n, p in par.nomes.items() for m in p.finditer(frase)])
     donos = _sem_repetir(
@@ -283,9 +311,11 @@ def _contra_os_grupos(frase: str, fato: Fato) -> str | None:
             if _valor(m[0]) == v
         ]
     )
+    confirma = False
     for nome, dono in _emparelhar(nomes, donos):
         if nome != dono:
-            return f"número de {dono} atribuído a {nome}"
+            return _Lida(f"número de {dono} atribuído a {nome}")
+        confirma = True
 
     def maior(nome: str) -> bool:
         return valores[nome] > valores[outro[nome]]
@@ -300,11 +330,12 @@ def _contra_os_grupos(frase: str, fato: Fato) -> str | None:
             if sujeito is None:
                 continue
             if (maior(sujeito) is diz_maior) is _negada(frase, achado.start()):
-                return f"{sujeito}: {achado[0]}"
+                return _Lida(f"{sujeito}: {achado[0]}")
+            confirma = True
     empate = _EMPATA.search(frase)
     if empate and not _negada(frase, empate.start()):
-        return f"iguala {primeiro} e {segundo}"
-    return None
+        return _Lida(f"iguala {primeiro} e {segundo}")
+    return _Lida(confirma=confirma)
 
 
 def _de_quem_fala(frase: str, fatos: Sequence[Fato]) -> list[Fato]:
@@ -325,16 +356,24 @@ def _de_quem_fala(frase: str, fatos: Sequence[Fato]) -> list[Fato]:
     return citados or [principal]
 
 
-def conclusao_trocada(prosa: str, fatos: Sequence[Fato]) -> str | None:
-    """O que a prosa conclui ao contrário do número, ou None."""
-    if not fatos:
-        return None
-    for frase in frases(sem_acento(prosa)):
+def ler_conclusao(prosa: str, fatos: Sequence[Fato]) -> Conclusao:
+    """Compara o que a prosa conclui com o que o número conclui.
+
+    Uma frase trocada condena a prosa inteira. Uma frase fiel basta para
+    reconhecê-la, porque o resto costuma ser explicação. Repetir a leitura do
+    próprio fato também basta.
+    """
+    if not any(f.sentido or f.grupos for f in fatos[:1]):
+        return Conclusao(Estado.SEM_CONCLUSAO)
+    texto = sem_acento(prosa)
+    fiel = sem_acento(fatos[0].leitura) in texto
+    for frase in frases(texto):
         falados = _de_quem_fala(frase, fatos)
-        contra = _contra_o_sentido(frase, falados)
-        if contra:
-            return contra
-        trocas = [_contra_os_grupos(frase, f) for f in falados if f.grupos]
-        if trocas and all(trocas):
-            return trocas[0]
-    return None
+        sentido = _ler_sentido(frase, falados)
+        if sentido.contra:
+            return Conclusao(Estado.TROCADA, sentido.contra)
+        grupos = [_ler_grupos(frase, f) for f in falados if f.grupos]
+        if grupos and all(g.contra for g in grupos):
+            return Conclusao(Estado.TROCADA, str(grupos[0].contra))
+        fiel = fiel or sentido.confirma or any(g.confirma for g in grupos)
+    return Conclusao(Estado.FIEL if fiel else Estado.NAO_RECONHECIDA)

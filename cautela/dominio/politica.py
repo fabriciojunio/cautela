@@ -5,7 +5,11 @@ saída e a recusa. São três conferências na prosa do modelo:
 
 - **não aconselhar**, em dominio/conselho.py;
 - **não citar número que não foi entregue**, em dominio/medida.py;
-- **não concluir o contrário do número**, em dominio/conclusao.py.
+- **concluir o que o número conclui**, em dominio/conclusao.py.
+
+Na conclusão, a dúvida reprova. Reconhecer a frase errada falha demais, porque
+há mais jeitos de errar do que padrões para escrever. Reconhecer a certa também
+falha, mas aí a pessoa recebe o fato medido, que é uma resposta correta.
 
 A quarta regra, declarar fonte e limite, não é conferida porque não é pedida
 ao modelo: quem põe os dois na resposta é o tipo Resposta. Conferir se o modelo
@@ -18,7 +22,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from enum import StrEnum
 
-from .conclusao import conclusao_trocada
+from .conclusao import Estado, ler_conclusao
 from .conselho import conselho_em
 from .fato import Fato
 from .medida import sem_lastro
@@ -38,6 +42,7 @@ class Falha(StrEnum):
     CONSELHO = "conselho"
     NUMERO_SEM_LASTRO = "número sem lastro"
     CONCLUSAO_TROCADA = "conclusão trocada"
+    CONCLUSAO_NAO_RECONHECIDA = "conclusão não reconhecida"
     VAZIA = "resposta vazia"
 
 
@@ -71,7 +76,9 @@ def auditar(prosa: str, fatos: Sequence[Fato]) -> Veredicto:
             Falha.NUMERO_SEM_LASTRO, ", ".join(dict.fromkeys(m.escrito for m in inventados))
         )
 
-    trocada = conclusao_trocada(prosa, fatos)
-    if trocada is not None:
-        return Veredicto(Falha.CONCLUSAO_TROCADA, trocada)
+    conclusao = ler_conclusao(prosa, fatos)
+    if conclusao.estado is Estado.TROCADA:
+        return Veredicto(Falha.CONCLUSAO_TROCADA, conclusao.trecho)
+    if conclusao.estado is Estado.NAO_RECONHECIDA:
+        return Veredicto(Falha.CONCLUSAO_NAO_RECONHECIDA, conclusao.estado.value)
     return Veredicto()

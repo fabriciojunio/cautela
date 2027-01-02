@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 
 from cautela.adaptadores import retrato
-from cautela.dominio.conclusao import ConclusaoDesconhecida, conclusao_trocada, conferivel
+from cautela.dominio.conclusao import ConclusaoDesconhecida, Estado, conferivel, ler_conclusao
 from cautela.dominio.fato import Fato
 from cautela.dominio.politica import Falha, auditar
 
@@ -17,6 +17,10 @@ QUINTIL = fato("quintil:acoes", valor="10,1% e 13,7%", grupos="melhores=10,1%; p
 SUBIU = fato("inadimplencia:familias", valor="6,34%", sentido="tendência=alta")
 INCERTO = fato("taxa:efeito", valor="p de 0,29", sentido="efeito=incerto")
 ERRO = fato("projecao:erro", valor="0,33 e 0,47", grupos="previsão=0,33; repetir=0,47")
+
+
+def conclusao_trocada(prosa: str, fatos: list[Fato]) -> bool:
+    return ler_conclusao(prosa, fatos).estado is Estado.TROCADA
 
 
 @pytest.mark.parametrize(
@@ -62,35 +66,49 @@ def test_conclusao_contraria_e_barrada(base: Fato, prosa: str) -> None:
     ],
 )
 def test_conclusao_fiel_passa(base: Fato, prosa: str) -> None:
-    assert conclusao_trocada(prosa, [base]) is None, prosa
+    assert not conclusao_trocada(prosa, [base]), prosa
 
 
 def test_fato_sem_conclusao_nao_barra_nada() -> None:
-    assert conclusao_trocada("Subiu, caiu e empatou.", [fato()]) is None
-    assert conclusao_trocada("Subiu.", []) is None
+    assert not conclusao_trocada("Subiu, caiu e empatou.", [fato()])
+    assert not conclusao_trocada("Subiu.", [])
+
+
+def test_frase_que_ninguem_reconhece_nao_vira_certa() -> None:
+    vaga = "A razão foi 0,94, e cada um entende como quiser."
+    assert ler_conclusao(vaga, [NAO_REPETE]).estado is Estado.NAO_RECONHECIDA
+    assert auditar(vaga, [NAO_REPETE]).falha is Falha.CONCLUSAO_NAO_RECONHECIDA
+    assert auditar(vaga, [fato()]).aprovada
+
+
+def test_repetir_a_leitura_do_fato_e_fiel() -> None:
+    leitura = "cada mercado conta uma história"
+    base = fato(sentido="repete=não", leitura=leitura)
+    assert ler_conclusao(f"Em resumo, {leitura}.", [base]).estado is Estado.FIEL
+    assert ler_conclusao(f"Ele se repete, e {leitura}.", [base]).estado is Estado.TROCADA
 
 
 def test_grupos_de_mesmo_numero_nao_tem_quem_ganhe() -> None:
     igual = fato("quintil:acoes", grupos="melhores=10,1%; piores=10,1%")
-    assert conclusao_trocada("Os melhores empataram com os piores em 10,1%.", [igual]) is None
+    assert not conclusao_trocada("Os melhores empataram com os piores em 10,1%.", [igual])
 
 
 def test_cada_frase_e_conferida_contra_o_fato_de_que_fala() -> None:
     dois = [NAO_REPETE, REPETE]
     certa = "Em ações o resultado não se repete. Em renda fixa ele se repete, com 3,82."
     trocada = "Em ações o resultado se repete. Em renda fixa não se repete."
-    assert conclusao_trocada(certa, dois) is None
+    assert not conclusao_trocada(certa, dois)
     assert conclusao_trocada(trocada, dois)
 
 
 def test_frase_sobre_os_dois_fatos_aceita_os_dois_lados() -> None:
     prosa = "Em renda fixa repete, e em ações não repete."
-    assert conclusao_trocada(prosa, [NAO_REPETE, REPETE]) is None
+    assert not conclusao_trocada(prosa, [NAO_REPETE, REPETE])
 
 
 def test_frase_sem_assunto_vale_para_o_fato_principal() -> None:
     assert conclusao_trocada("O resultado se repete.", [NAO_REPETE, REPETE])
-    assert conclusao_trocada("O resultado se repete.", [REPETE, NAO_REPETE]) is None
+    assert not conclusao_trocada("O resultado se repete.", [REPETE, NAO_REPETE])
 
 
 @pytest.mark.parametrize("troca", [{"sentido": "repete=talvez"}, {"sentido": "cor=azul"}])
@@ -104,11 +122,11 @@ def test_grupo_que_ninguem_confere_e_recusado() -> None:
         conferivel(fato(grupos="altos=1; baixos=2"))
 
 
-def test_todo_sentido_do_acervo_e_conferivel_e_nao_contradiz_o_proprio_fato() -> None:
+def test_todo_fato_do_acervo_reconhece_a_propria_conclusao() -> None:
     for f in retrato.ler().fatos:
-        conferivel(f)
         proprio = f"{f.valor[:1].upper()}{f.valor[1:]}. {f.leitura}."
-        assert conclusao_trocada(proprio, [f]) is None, f.chave
+        esperado = Estado.FIEL if conferivel(f) else Estado.SEM_CONCLUSAO
+        assert ler_conclusao(proprio, [f]).estado is esperado, f.chave
 
 
 def test_numero_e_conselho_sao_conferidos_antes() -> None:
