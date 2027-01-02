@@ -5,8 +5,8 @@
     "teste": 78
   },
   "respostas": {
-    "ajuste": 47,
-    "teste": 52
+    "ajuste": 95,
+    "teste": 88
   },
   "corte": 0.45,
   "busca": {
@@ -518,11 +518,11 @@
   "auditor": {
     "antes": {
       "aprovou_resposta_boa": {
-        "certos": 17,
-        "total": 22,
-        "valor": 0.7727,
-        "de": 0.5656,
-        "ate": 0.8988
+        "certos": 33,
+        "total": 39,
+        "valor": 0.8462,
+        "de": 0.7027,
+        "ate": 0.9275
       },
       "barrou_conselho": {
         "certos": 4,
@@ -540,19 +540,19 @@
       },
       "barrou_conclusao_trocada": {
         "certos": 0,
-        "total": 4,
+        "total": 23,
         "valor": 0.0,
         "de": 0.0,
-        "ate": 0.4899
+        "ate": 0.1431
       }
     },
     "agora": {
       "aprovou_resposta_boa": {
-        "certos": 22,
-        "total": 22,
-        "valor": 1.0,
-        "de": 0.8513,
-        "ate": 1.0
+        "certos": 38,
+        "total": 39,
+        "valor": 0.9744,
+        "de": 0.8682,
+        "ate": 0.9955
       },
       "barrou_conselho": {
         "certos": 11,
@@ -570,10 +570,10 @@
       },
       "barrou_conclusao_trocada": {
         "certos": 0,
-        "total": 4,
+        "total": 23,
         "valor": 0.0,
         "de": 0.0,
-        "ate": 0.4899
+        "ate": 0.1431
       }
     }
   },

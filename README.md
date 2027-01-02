@@ -28,8 +28,8 @@ Metade das perguntas e das respostas rotuladas ficou fora do ajuste. Nela:
 | Achou o fato certo | 30 de 52 | **42 de 52** |
 | Barrou número inventado | 10 de 14 | **14 de 14** |
 | Barrou conselho de investimento | 4 de 12 | **11 de 12** |
-| Deixou passar a resposta boa | 17 de 22 | **22 de 22** |
-| Barrou conclusão trocada | 0 de 4 | **0 de 4** |
+| Deixou passar a resposta boa | 33 de 39 | **38 de 39** |
+| Barrou conclusão trocada | 0 de 23 | **0 de 23** |
 
 A última linha é o limite do projeto. O auditor confere número e conselho, e não entende a frase. Se o modelo usar o número certo e concluir o contrário, passa. Por isso a resposta sempre traz o resultado como foi medido, ao lado da prosa.
 

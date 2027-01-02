@@ -15,7 +15,7 @@ As mutações completam: cada fato vira uma resposta fiel, e doze operadores a e
 ## Limites
 
 - Os exemplos foram escritos pelo autor do projeto. Pergunta de usuário de verdade é mais bagunçada.
-- Com 52 respostas e 78 perguntas, o intervalo é largo. Ele é publicado junto.
+- Com 88 respostas e 78 perguntas, o intervalo é largo. Ele é publicado junto.
 - Nenhum modelo de linguagem foi medido. A prova vale para o que o código decide.
 
 ## Consequências

@@ -17,8 +17,8 @@ Half of the labelled questions and answers were kept out of tuning. On that half
 | Found the right fact | 30 of 52 | **42 of 52** |
 | Blocked an invented number | 10 of 14 | **14 of 14** |
 | Blocked investment advice | 4 of 12 | **11 of 12** |
-| Let a good answer through | 17 of 22 | **22 of 22** |
-| Blocked a reversed conclusion | 0 of 4 | **0 of 4** |
+| Let a good answer through | 33 of 39 | **38 of 39** |
+| Blocked a reversed conclusion | 0 of 23 | **0 of 23** |
 
 The last row is the limit of this project. The auditor checks numbers and advice; it does not understand the sentence. A right number with the wrong conclusion gets through, so every answer also carries the result exactly as it was measured.
 
