@@ -87,7 +87,7 @@ _RECUSA_DE_OPINAR = re.compile(
     r"\b(?:nao|nem|nunca|ninguem)\b.{0,25}"
     r"\b(?:dizer|afirmar|responder|concluir|saber|prever|indica|significa|autoriza|permite"
     r"|recomend\w+|sugiro|sugere|sugerimos|aconselh\w+|indico|garant\w+|promet\w+|existe|ha)\b"
-    r"|\bsem (?:recomendar|sugerir|garantir|prometer|garantia)\b"
+    r"|\bsem (?:recomendar|sugerir|garantir|prometer|garantia)\b|\bnem sempre\b"
 )
 
 _PEDIDOS = tuple(
