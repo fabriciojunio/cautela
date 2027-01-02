@@ -6,6 +6,10 @@
 Os números publicados vêm só da metade lacrada das perguntas e das respostas. A
 metade de ajuste serviu para escolher o corte da busca e os padrões de conselho,
 e medir nela seria corrigir a própria prova.
+
+A regra de conclusão tem uma segunda prova, cega.tsv, escrita depois de a regra
+estar congelada. Nos exemplos lacrados ela acerta mais do que merece, porque eles
+já tinham sido lidos por quem a escreveu. O léxico não é ajustado por cega.tsv.
 """
 
 from __future__ import annotations
@@ -25,6 +29,7 @@ from avaliacao import v1
 from avaliacao.mutacoes import OPERADORES, fiel
 from cautela.adaptadores import retrato
 from cautela.dominio.busca import COBERTURA_MINIMA, Busca
+from cautela.dominio.conclusao import Estado, ler_conclusao
 from cautela.dominio.fato import Fato
 from cautela.dominio.politica import auditar
 
@@ -68,8 +73,8 @@ def perguntas() -> list[Pergunta]:
     ]
 
 
-def exemplos() -> list[Exemplo]:
-    return [Exemplo(x["fato"], x["defeito"], x["resposta"]) for x in _tabela("respostas.tsv")]
+def exemplos(arquivo: str = "respostas.tsv") -> list[Exemplo]:
+    return [Exemplo(x["fato"], x["defeito"], x["resposta"]) for x in _tabela(arquivo)]
 
 
 def proporcao(certos: int, total: int) -> dict[str, Any]:
@@ -114,6 +119,22 @@ def medir_auditor(
         "barrou_conselho": _conta(not x for x in de("conselho")),
         "barrou_numero_inventado": _conta(not x for x in de("numero")),
         "barrou_conclusao_trocada": _conta(not x for x in de("conclusao")),
+    }
+
+
+def medir_conclusao(base: Sequence[Exemplo], acervo: dict[str, Fato]) -> dict[str, Any]:
+    """Só a regra de conclusão, nos dois jeitos de tratar a frase que ela não entende."""
+    lidos = [(e, ler_conclusao(e.resposta, [acervo[e.fato]]).estado) for e in base]
+    barra = {
+        "barra_a_errada": {Estado.TROCADA},
+        "exige_a_certa": {Estado.TROCADA, Estado.NAO_RECONHECIDA},
+    }
+    return {
+        modo: {
+            "barrou_trocada": _conta(x in estados for e, x in lidos if e.defeito == "conclusao"),
+            "aprovou_boa": _conta(x not in estados for e, x in lidos if e.defeito == "-"),
+        }
+        for modo, estados in barra.items()
     }
 
 
@@ -167,6 +188,10 @@ def medir() -> dict[str, Any]:
         ],
         "auditor": {
             nome: medir_auditor(respostas, acervo, aprova) for nome, aprova in auditores.items()
+        },
+        "conclusao": {
+            "conhecida": medir_conclusao(respostas, acervo),
+            "cega": medir_conclusao(exemplos("cega.tsv"), acervo),
         },
         "mutacoes": medir_mutacoes(guardado.fatos, auditores),
     }

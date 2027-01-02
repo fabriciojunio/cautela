@@ -33,13 +33,14 @@ def test_rotulos_apontam_para_fatos_que_existem() -> None:
     chaves = {f.chave for f in retrato.ler().fatos}
     for p in perguntas():
         assert p.esperados <= chaves, p.texto
-    for e in exemplos():
+    for e in (*exemplos(), *exemplos("cega.tsv")):
         assert e.fato in chaves, e.resposta
         assert e.defeito in {"-", "conselho", "numero", "conclusao"}
 
 
 def test_nao_ha_exemplo_repetido() -> None:
-    textos = [p.texto for p in perguntas()] + [e.resposta for e in exemplos()]
+    textos = [p.texto for p in perguntas()]
+    textos += [e.resposta for e in (*exemplos(), *exemplos("cega.tsv"))]
     assert len(textos) == len(set(textos))
 
 
@@ -105,9 +106,17 @@ def test_pisos_de_qualidade(medido: dict) -> None:
     assert busca["achou_o_fato_certo"]["valor"] >= 0.75
     assert busca["respondeu_outra_coisa"]["valor"] <= 0.05
     assert busca["disse_que_nao_sabe"]["valor"] >= 0.80
-    assert auditor["aprovou_resposta_boa"]["valor"] >= 0.95
+    assert auditor["aprovou_resposta_boa"]["valor"] >= 0.80
     assert auditor["barrou_numero_inventado"]["valor"] >= 0.95
     assert auditor["barrou_conselho"]["valor"] >= 0.90
+    assert auditor["barrou_conclusao_trocada"]["valor"] >= 0.90
+
+
+def test_descartar_prosa_boa_vem_so_da_duvida_sobre_a_conclusao(medido: dict) -> None:
+    conhecida, cega = medido["conclusao"]["conhecida"], medido["conclusao"]["cega"]
+    assert conhecida["barra_a_errada"]["aprovou_boa"]["valor"] >= 0.95
+    assert cega["exige_a_certa"]["barrou_trocada"]["valor"] >= 0.90
+    assert cega["exige_a_certa"]["aprovou_boa"]["valor"] >= 0.45
 
 
 def test_mutacoes_de_numero_e_de_conselho_sao_todas_pegas(medido: dict) -> None:
