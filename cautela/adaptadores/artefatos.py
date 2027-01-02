@@ -76,6 +76,7 @@ def _persistencia(dados: Json) -> Iterator[Fato]:
             limite=_LIMITE_DA_PERSISTENCIA,
             reproduzir="python experimentos/02_persistencia.py, no projeto Prumo",
             termos=f"rentabilidade histórico repetir persistir continuar retorno anterior {termos}",
+            sentido="repete=sim" if de > 1 else "repete=não",
         )
         carteira = bloco["carteira_por_quantil"]
         pior, melhor = carteira[0], carteira[-1]
@@ -95,6 +96,10 @@ def _persistencia(dados: Json) -> Iterator[Fato]:
             limite=_LIMITE_DA_PERSISTENCIA,
             reproduzir="python experimentos/02_persistencia.py, no projeto Prumo",
             termos=f"quintil ranking vencedores campeões topo lista mais rentáveis {termos}",
+            grupos=(
+                f"melhores={porcento(melhor['retorno_medio_seguinte'])}; "
+                f"piores={porcento(pior['retorno_medio_seguinte'])}"
+            ),
         )
 
 
@@ -113,6 +118,7 @@ def _taxa(dados: Json) -> Iterator[Fato]:
         ),
         reproduzir="python experimentos/03_taxa.py, no projeto Prumo",
         termos="custo cobrança informada disponível cadastro",
+        sentido="alcance=parte",
     )
     yield Fato(
         chave="taxa:efeito",
@@ -134,6 +140,7 @@ def _taxa(dados: Json) -> Iterator[Fato]:
         ),
         reproduzir="python experimentos/03_taxa.py, no projeto Prumo",
         termos="caro barato custo cobra retorno líquido desempenho",
+        sentido="efeito=incerto" if taxa["p"] >= 0.05 else "",
     )
 
 
@@ -164,31 +171,36 @@ def _panorama(dados: Json) -> Iterator[Fato]:
         ("PJ", "empresas", "das empresas", "pessoa jurídica companhia negócio calote atraso"),
     ):
         linha = por_cliente[sigla]
+        subiu = linha["variacao_12m"] > 0
         yield Fato(
             chave=f"inadimplencia:{chave}",
             pergunta=f"Qual é a inadimplência {nome} no Brasil?",
             valor=f"{numero(linha['inadimplencia'])}% da carteira {nome} em {quando}",
             leitura=(
-                f"subiu {numero(linha['variacao_12m'])} ponto percentual em 12 meses; conta o saldo "
+                f"{'subiu' if subiu else 'caiu'} {numero(abs(linha['variacao_12m']))} ponto "
+                "percentual em 12 meses; conta o saldo "
                 "de contratos com parcela vencida há mais de 90 dias"
             ),
             fonte=fonte,
             limite=_LIMITE_DO_PANORAMA,
             reproduzir=_REFAZER_PANORAMA,
             termos=f"crédito atrasado devendo não pagam {termos}",
+            sentido="tendência=alta" if subiu else "tendência=baixa",
         )
+    familias, empresas = (
+        f"R$ {numero(por_cliente[sigla]['carteira_bi'] / 1000, 1)} trilhões"
+        for sigla in ("PF", "PJ")
+    )
     yield Fato(
         chave="credito:tamanho",
         pergunta="Qual é o tamanho da carteira de crédito do Brasil?",
         valor=f"R$ {numero(por_cliente['Total']['carteira_bi'] / 1000, 1)} trilhões em {quando}",
-        leitura=(
-            f"as famílias devem R$ {numero(por_cliente['PF']['carteira_bi'] / 1000, 1)} trilhões e as "
-            f"empresas, R$ {numero(por_cliente['PJ']['carteira_bi'] / 1000, 1)} trilhões"
-        ),
+        leitura=f"as famílias devem {familias} e as empresas, {empresas}",
         fonte=f"{fonte}, {numero(dados['linhas_na_base'] / 1e6, 1)} milhões de linhas",
         limite=_LIMITE_DO_PANORAMA,
         reproduzir=_REFAZER_PANORAMA,
         termos="total volume saldo empréstimo emprestado sistema financeiro",
+        grupos=f"famílias={familias}; empresas={empresas}",
     )
 
     nomes = {
@@ -232,6 +244,7 @@ def _panorama(dados: Json) -> Iterator[Fato]:
         limite="a decomposição é contábil: diz onde a alta está, e não o que a provocou",
         reproduzir=_REFAZER_PANORAMA,
         termos="causa motivo culpa aumento alta explica origem",
+        sentido="tendência=alta",
     )
 
 
@@ -257,6 +270,7 @@ def _modelo_de_credito(dados: Json) -> Iterator[Fato]:
         limite=limite,
         reproduzir=refazer,
         termos="machine learning regressão logística scorecard boosting discriminação KS acerto",
+        grupos=f"escore={numero(escore['gini'], 3)}; árvores={numero(arvores['gini'], 3)}",
     )
     sensiveis = comparacao["diferencas"]["ganho dos dados sensíveis"]
     yield Fato(
@@ -275,6 +289,7 @@ def _modelo_de_credito(dados: Json) -> Iterator[Fato]:
         limite=limite,
         reproduzir=refazer,
         termos="discriminação justiça viés gênero mulher homem LGPD sensíveis",
+        sentido="melhora=sim" if sensiveis["menor"] > 0 else "melhora=não",
     )
     total = next(e for e in provisao["estagios"] if e["estagio"] == "total")
     yield Fato(
@@ -294,21 +309,18 @@ def _modelo_de_credito(dados: Json) -> Iterator[Fato]:
         termos="reserva perda esperada estágio CMN 4.966 banco calote",
     )
     variacoes = {(s["hipotese"], s["valor"]): s["variacao"] for s in provisao["sensibilidade"]}
+    pela_perda = porcento(variacoes[("perda depois da cobrança", "85%")])
+    pelos_juros = porcento(variacoes[("juros ao ano", "12%")])
     yield Fato(
         chave="provisao:hipotese",
         pergunta="Qual hipótese mais muda o valor da provisão de crédito?",
-        valor=(
-            f"supor 85% de perda depois da cobrança aumenta a provisão em "
-            f"{porcento(variacoes[('perda depois da cobrança', '85%')])}"
-        ),
-        leitura=(
-            f"trocar os juros de 18% para 12% ao ano muda só "
-            f"{porcento(variacoes[('juros ao ano', '12%')])}"
-        ),
+        valor=f"supor 85% de perda depois da cobrança aumenta a provisão em {pela_perda}",
+        leitura=f"trocar os juros de 18% para 12% ao ano muda só {pelos_juros}",
         fonte=fonte,
         limite=limite,
         reproduzir="anteparo provisionar, no projeto Anteparo",
         termos="sensibilidade premissa LGD IFRS 9 move pesa impacto",
+        grupos=f"perda={pela_perda}; juros={pelos_juros}",
     )
     yield Fato(
         chave="provisao:um-mes",
@@ -319,6 +331,7 @@ def _modelo_de_credito(dados: Json) -> Iterator[Fato]:
         limite=limite,
         reproduzir="anteparo treinar, no projeto Anteparo",
         termos="horizonte doze meses erro aumento significativo estágio 2",
+        sentido="tamanho=maior" if provisao["erro_se_usar_um_mes"] > 1 else "tamanho=menor",
     )
     em_dia, atrasado = dados["migracao"]["chance_12m"][:2]
     yield Fato(
@@ -330,6 +343,8 @@ def _modelo_de_credito(dados: Json) -> Iterator[Fato]:
         limite=limite,
         reproduzir=refazer,
         termos="probabilidade migração rolagem atraso deixar de pagar default",
+        sentido="muda=sim",
+        grupos=f"em_dia={porcento(em_dia)}; atraso={porcento(atrasado)}",
     )
     projecao = dados["projecao"]
     yield Fato(
@@ -351,6 +366,11 @@ def _modelo_de_credito(dados: Json) -> Iterator[Fato]:
         limite="seis meses são o horizonte testado, e choque que nunca aconteceu não aparece no teste",
         reproduzir=refazer,
         termos="previsão projeção futuro vai subir estimar desemprego juros",
+        sentido="certeza=não" if projecao["ganho_menor"] <= 0 else "",
+        grupos=(
+            f"previsão={numero(projecao['erro_do_modelo'])}; "
+            f"repetir={numero(projecao['erro_do_palpite'])}"
+        ),
     )
 
 
@@ -385,6 +405,10 @@ def _duracao(dados: Json) -> Iterator[Fato]:
         limite=limite,
         reproduzir="python experimentos/02_duracao.py, no projeto Decurso",
         termos="planilha média censura sobrevivência Kaplan-Meier viés terminados",
+        grupos=(
+            f"encerrados={numero(conta['mediana_dos_encerrados'], 0)}; "
+            f"todos={numero(conta['mediana_kaplan_meier'], 0)}"
+        ),
     )
 
 
@@ -405,6 +429,10 @@ def _texto_legislativo(dados: Json) -> Iterator[Fato]:
         limite=limite,
         reproduzir="python experimentos/base_completa.py, no projeto Verbete",
         termos="classificador texto câmara proposição assunto regulação NLP",
+        grupos=(
+            f"modelo={numero(metricas['tfidf_linear']['micro_f1'], 3)}; "
+            f"palavra={numero(metricas['por_palavra_chave']['micro_f1'], 3)}"
+        ),
     )
     vazou = dados["vazamento_da_indexacao"]["micro_f1"]
     yield Fato(
@@ -438,6 +466,11 @@ def _contato(dados: Json) -> Iterator[Fato]:
         limite=limite,
         reproduzir="python experimentos/02_uplift.py, no projeto Trato",
         termos="uplift campanha mensagem cobrança efeito incremental ligação e-mail",
+        sentido="muda=sim",
+        grupos=(
+            f"com_contato={porcento(visita['taxa_tratado'])}; "
+            f"sem_contato={porcento(visita['taxa_controle'])}"
+        ),
     )
     yield Fato(
         chave="contato:compra",
@@ -450,6 +483,11 @@ def _contato(dados: Json) -> Iterator[Fato]:
         limite=limite,
         reproduzir="python experimentos/02_uplift.py, no projeto Trato",
         termos="venda compra pagamento taxa campanha uplift",
+        sentido=(
+            "tendência=alta"
+            if compra["taxa_tratado"] > compra["taxa_controle"]
+            else "tendência=baixa"
+        ),
     )
 
 

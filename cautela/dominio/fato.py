@@ -14,6 +14,9 @@ class FatoIncompleto(ValueError):
     """Faltou uma das partes que precisam acompanhar o número."""
 
 
+_OPCIONAIS = frozenset({"termos", "sentido", "grupos"})
+
+
 @dataclass(frozen=True)
 class Fato:
     """Um número medido, com tudo que precisa andar junto dele."""
@@ -42,9 +45,15 @@ class Fato:
     termos: str = ""
     """Outras palavras que as pessoas usam para o mesmo assunto. Só serve à busca."""
 
+    sentido: str = ""
+    """Para que lado o número aponta, como "repete=não". Calculado, e não escrito à mão."""
+
+    grupos: str = ""
+    """Quem tem qual número, como "melhores=10,1%; piores=13,7%"."""
+
     def __post_init__(self) -> None:
         for campo in fields(self):
-            if campo.name != "termos" and not str(getattr(self, campo.name)).strip():
+            if campo.name not in _OPCIONAIS and not str(getattr(self, campo.name)).strip():
                 raise FatoIncompleto(f"fato {self.chave or '(sem chave)'} sem {campo.name}")
 
     def como_contexto(self) -> str:
