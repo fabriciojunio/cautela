@@ -1,10 +1,10 @@
 {
   "versao": 1,
-  "montado_em": "2027-01-01",
-  "sha256": "9f07a3c47eca4efaff52528c762ac335162799dc0271aa62deac41e5752f89bf",
+  "montado_em": "2027-01-02",
+  "sha256": "1cfd096d4d37ffe02b93f53b5fcd03b3e8f541158c7fd79a3c355c66e6b61181",
   "artefatos": {
     "anteparo/painel/dados.json": "4fad863113908409b311b5b2069f7eb8aecceac395354e766899e6ddf4ea3c37",
-    "anteparo/resultados/relatorio.json": "70b2afd8a88fa292759bcd3f102f61ee73548bb4c0d922b3e0ea1e8cbf1a9a64",
+    "anteparo/resultados/relatorio.json": "6181a769fa811684c6a7cb7d0e9a88a163a07fbb28283bed016834ce01ca2438",
     "decurso/resultados/duracao.json": "a5ad7807306c6ae3a6c00ef3895806dfe1eb5d8161e5aec191ad219ad1d3a3c5",
     "prumo/resultados/persistencia.json": "359da6fc12d4116f35ab41fb6fd818e6f1747372eaae17be8097a17e95f8778c",
     "prumo/resultados/taxa.json": "5676c9d6d0fc84e30dea7aa5bfb61090a5baeeec22b51c28188bdf0ec12f08ce",
@@ -20,7 +20,9 @@
       "fonte": "experimento público de Kevin Hillstrom, 64.000 pessoas sorteadas",
       "limite": "é e-mail de loja de 2008, usado aqui como análogo; nenhuma dívida foi cobrada",
       "reproduzir": "python experimentos/02_uplift.py, no projeto Trato",
-      "termos": "venda compra pagamento taxa campanha uplift"
+      "termos": "venda compra pagamento taxa campanha uplift",
+      "sentido": "tendência=alta",
+      "grupos": ""
     },
     {
       "chave": "contato:visita",
@@ -30,7 +32,9 @@
       "fonte": "experimento público de Kevin Hillstrom, 64.000 pessoas sorteadas",
       "limite": "é e-mail de loja de 2008, usado aqui como análogo; nenhuma dívida foi cobrada",
       "reproduzir": "python experimentos/02_uplift.py, no projeto Trato",
-      "termos": "uplift campanha mensagem cobrança efeito incremental ligação e-mail"
+      "termos": "uplift campanha mensagem cobrança efeito incremental ligação e-mail",
+      "sentido": "muda=sim",
+      "grupos": "com_contato=16,7%; sem_contato=10,6%"
     },
     {
       "chave": "credito:tamanho",
@@ -40,7 +44,9 @@
       "fonte": "SCR.data do Banco Central, outubro de 2026, 28,3 milhões de linhas",
       "limite": "o Banco Central publica o dado agrupado, sem contrato nem cliente, e revisa meses passados",
       "reproduzir": "anteparo transformar && anteparo painel, no projeto Anteparo",
-      "termos": "total volume saldo empréstimo emprestado sistema financeiro"
+      "termos": "total volume saldo empréstimo emprestado sistema financeiro",
+      "sentido": "",
+      "grupos": "famílias=R$ 4,8 trilhões; empresas=R$ 3,0 trilhões"
     },
     {
       "chave": "inadimplencia:causa",
@@ -50,7 +56,9 @@
       "fonte": "SCR.data do Banco Central, outubro de 2026",
       "limite": "a decomposição é contábil: diz onde a alta está, e não o que a provocou",
       "reproduzir": "anteparo transformar && anteparo painel, no projeto Anteparo",
-      "termos": "causa motivo culpa aumento alta explica origem"
+      "termos": "causa motivo culpa aumento alta explica origem",
+      "sentido": "tendência=alta",
+      "grupos": ""
     },
     {
       "chave": "inadimplencia:empresas",
@@ -60,7 +68,9 @@
       "fonte": "SCR.data do Banco Central, outubro de 2026",
       "limite": "o Banco Central publica o dado agrupado, sem contrato nem cliente, e revisa meses passados",
       "reproduzir": "anteparo transformar && anteparo painel, no projeto Anteparo",
-      "termos": "crédito atrasado devendo não pagam pessoa jurídica companhia negócio calote atraso"
+      "termos": "crédito atrasado devendo não pagam pessoa jurídica companhia negócio calote atraso",
+      "sentido": "tendência=alta",
+      "grupos": ""
     },
     {
       "chave": "inadimplencia:familias",
@@ -70,7 +80,9 @@
       "fonte": "SCR.data do Banco Central, outubro de 2026",
       "limite": "o Banco Central publica o dado agrupado, sem contrato nem cliente, e revisa meses passados",
       "reproduzir": "anteparo transformar && anteparo painel, no projeto Anteparo",
-      "termos": "crédito atrasado devendo não pagam pessoa física calote atraso dívida endividamento"
+      "termos": "crédito atrasado devendo não pagam pessoa física calote atraso dívida endividamento",
+      "sentido": "tendência=alta",
+      "grupos": ""
     },
     {
       "chave": "judicial:conta-errada",
@@ -80,7 +92,9 @@
       "fonte": "API pública do CNJ (DataJud), 4.118 processos do TJSP abertos em 2019",
       "limite": "a coleta veio incompleta, de um tribunal só e de uma classe de processo só",
       "reproduzir": "python experimentos/02_duracao.py, no projeto Decurso",
-      "termos": "planilha média censura sobrevivência Kaplan-Meier viés terminados"
+      "termos": "planilha média censura sobrevivência Kaplan-Meier viés terminados",
+      "sentido": "",
+      "grupos": "encerrados=791; todos=955"
     },
     {
       "chave": "judicial:duracao",
@@ -90,7 +104,9 @@
       "fonte": "API pública do CNJ (DataJud), 4.118 processos do TJSP abertos em 2019",
       "limite": "a coleta veio incompleta, de um tribunal só e de uma classe de processo só",
       "reproduzir": "python experimentos/02_duracao.py, no projeto Decurso",
-      "termos": "justiça ação demora prazo anos tribunal causa contingência"
+      "termos": "justiça ação demora prazo anos tribunal causa contingência",
+      "sentido": "",
+      "grupos": ""
     },
     {
       "chave": "legislativo:temas",
@@ -100,7 +116,9 @@
       "fonte": "API da Câmara dos Deputados, 6.783 proposições de 2025",
       "limite": "o tema oficial é dado por pessoas, e proposta pode ter mais de um tema",
       "reproduzir": "python experimentos/base_completa.py, no projeto Verbete",
-      "termos": "classificador texto câmara proposição assunto regulação NLP"
+      "termos": "classificador texto câmara proposição assunto regulação NLP",
+      "sentido": "",
+      "grupos": "modelo=0,678; palavra=0,291"
     },
     {
       "chave": "legislativo:vazamento",
@@ -110,7 +128,9 @@
       "fonte": "API da Câmara dos Deputados, 6.783 proposições de 2025",
       "limite": "o tema oficial é dado por pessoas, e proposta pode ter mais de um tema",
       "reproduzir": "python experimentos/base_completa.py, no projeto Verbete",
-      "termos": "vazamento leakage indexação engano otimista métrica"
+      "termos": "vazamento leakage indexação engano otimista métrica",
+      "sentido": "",
+      "grupos": ""
     },
     {
       "chave": "migracao:doze-meses",
@@ -120,7 +140,9 @@
       "fonte": "base pública de cartão de Taiwan (UCI), 29.965 clientes",
       "limite": "a base não é brasileira e é de 2005: não existe base pública do Brasil com contrato a contrato e inadimplência marcada",
       "reproduzir": "anteparo treinar, no projeto Anteparo",
-      "termos": "probabilidade migração rolagem atraso deixar de pagar default"
+      "termos": "probabilidade migração rolagem atraso deixar de pagar default",
+      "sentido": "muda=sim",
+      "grupos": "em_dia=6,9%; atraso=21,0%"
     },
     {
       "chave": "modelo:dados-sensiveis",
@@ -130,7 +152,9 @@
       "fonte": "base pública de cartão de Taiwan (UCI), 29.965 clientes",
       "limite": "a base não é brasileira e é de 2005: não existe base pública do Brasil com contrato a contrato e inadimplência marcada",
       "reproduzir": "anteparo treinar, no projeto Anteparo",
-      "termos": "discriminação justiça viés gênero mulher homem LGPD sensíveis"
+      "termos": "discriminação justiça viés gênero mulher homem LGPD sensíveis",
+      "sentido": "melhora=não",
+      "grupos": ""
     },
     {
       "chave": "modelo:gini",
@@ -140,7 +164,9 @@
       "fonte": "base pública de cartão de Taiwan (UCI), 29.965 clientes",
       "limite": "a base não é brasileira e é de 2005: não existe base pública do Brasil com contrato a contrato e inadimplência marcada",
       "reproduzir": "anteparo treinar, no projeto Anteparo",
-      "termos": "machine learning regressão logística scorecard boosting discriminação KS acerto"
+      "termos": "machine learning regressão logística scorecard boosting discriminação KS acerto",
+      "sentido": "",
+      "grupos": "escore=0,553; árvores=0,586"
     },
     {
       "chave": "persistencia:acoes",
@@ -150,7 +176,9 @@
       "fonte": "cotas diárias da CVM, 3.333 fundos e 15.453 pares de anos seguidos",
       "limite": "só entra o fundo presente nos dois períodos; o que fechou no meio sai, e é justamente o que foi mal, então a persistência está superestimada",
       "reproduzir": "python experimentos/02_persistencia.py, no projeto Prumo",
-      "termos": "rentabilidade histórico repetir persistir continuar retorno anterior bolsa renda variável papéis"
+      "termos": "rentabilidade histórico repetir persistir continuar retorno anterior bolsa renda variável papéis",
+      "sentido": "repete=não",
+      "grupos": ""
     },
     {
       "chave": "persistencia:cambial",
@@ -160,7 +188,9 @@
       "fonte": "cotas diárias da CVM, 62 fundos e 367 pares de anos seguidos",
       "limite": "só entra o fundo presente nos dois períodos; o que fechou no meio sai, e é justamente o que foi mal, então a persistência está superestimada",
       "reproduzir": "python experimentos/02_persistencia.py, no projeto Prumo",
-      "termos": "rentabilidade histórico repetir persistir continuar retorno anterior dólar moeda câmbio"
+      "termos": "rentabilidade histórico repetir persistir continuar retorno anterior dólar moeda câmbio",
+      "sentido": "repete=sim",
+      "grupos": ""
     },
     {
       "chave": "persistencia:fmp-fgts",
@@ -170,7 +200,9 @@
       "fonte": "cotas diárias da CVM, 93 fundos e 522 pares de anos seguidos",
       "limite": "só entra o fundo presente nos dois períodos; o que fechou no meio sai, e é justamente o que foi mal, então a persistência está superestimada",
       "reproduzir": "python experimentos/02_persistencia.py, no projeto Prumo",
-      "termos": "rentabilidade histórico repetir persistir continuar retorno anterior FGTS privatização"
+      "termos": "rentabilidade histórico repetir persistir continuar retorno anterior FGTS privatização",
+      "sentido": "repete=sim",
+      "grupos": ""
     },
     {
       "chave": "persistencia:multimercado",
@@ -180,7 +212,9 @@
       "fonte": "cotas diárias da CVM, 10.743 fundos e 49.539 pares de anos seguidos",
       "limite": "só entra o fundo presente nos dois períodos; o que fechou no meio sai, e é justamente o que foi mal, então a persistência está superestimada",
       "reproduzir": "python experimentos/02_persistencia.py, no projeto Prumo",
-      "termos": "rentabilidade histórico repetir persistir continuar retorno anterior hedge macro"
+      "termos": "rentabilidade histórico repetir persistir continuar retorno anterior hedge macro",
+      "sentido": "repete=sim",
+      "grupos": ""
     },
     {
       "chave": "persistencia:renda-fixa",
@@ -190,7 +224,9 @@
       "fonte": "cotas diárias da CVM, 4.311 fundos e 21.046 pares de anos seguidos",
       "limite": "só entra o fundo presente nos dois períodos; o que fechou no meio sai, e é justamente o que foi mal, então a persistência está superestimada",
       "reproduzir": "python experimentos/02_persistencia.py, no projeto Prumo",
-      "termos": "rentabilidade histórico repetir persistir continuar retorno anterior título conservador"
+      "termos": "rentabilidade histórico repetir persistir continuar retorno anterior título conservador",
+      "sentido": "repete=sim",
+      "grupos": ""
     },
     {
       "chave": "produto:cartao",
@@ -200,7 +236,9 @@
       "fonte": "SCR.data do Banco Central, outubro de 2026, pessoas físicas",
       "limite": "o Banco Central publica o dado agrupado, sem contrato nem cliente, e revisa meses passados",
       "reproduzir": "anteparo transformar && anteparo painel, no projeto Anteparo",
-      "termos": "atraso calote modalidade fatura"
+      "termos": "atraso calote modalidade fatura",
+      "sentido": "",
+      "grupos": ""
     },
     {
       "chave": "produto:consignado",
@@ -210,7 +248,9 @@
       "fonte": "SCR.data do Banco Central, outubro de 2026, pessoas físicas",
       "limite": "o Banco Central publica o dado agrupado, sem contrato nem cliente, e revisa meses passados",
       "reproduzir": "anteparo transformar && anteparo painel, no projeto Anteparo",
-      "termos": "atraso calote modalidade desconto folha aposentado servidor"
+      "termos": "atraso calote modalidade desconto folha aposentado servidor",
+      "sentido": "",
+      "grupos": ""
     },
     {
       "chave": "produto:imobiliario",
@@ -220,7 +260,9 @@
       "fonte": "SCR.data do Banco Central, outubro de 2026, pessoas físicas",
       "limite": "o Banco Central publica o dado agrupado, sem contrato nem cliente, e revisa meses passados",
       "reproduzir": "anteparo transformar && anteparo painel, no projeto Anteparo",
-      "termos": "atraso calote modalidade casa imóvel habitação apartamento"
+      "termos": "atraso calote modalidade casa imóvel habitação apartamento",
+      "sentido": "",
+      "grupos": ""
     },
     {
       "chave": "produto:pessoal",
@@ -230,7 +272,9 @@
       "fonte": "SCR.data do Banco Central, outubro de 2026, pessoas físicas",
       "limite": "o Banco Central publica o dado agrupado, sem contrato nem cliente, e revisa meses passados",
       "reproduzir": "anteparo transformar && anteparo painel, no projeto Anteparo",
-      "termos": "atraso calote modalidade crédito pessoal"
+      "termos": "atraso calote modalidade crédito pessoal",
+      "sentido": "",
+      "grupos": ""
     },
     {
       "chave": "produto:rural",
@@ -240,7 +284,9 @@
       "fonte": "SCR.data do Banco Central, outubro de 2026, pessoas físicas",
       "limite": "o Banco Central publica o dado agrupado, sem contrato nem cliente, e revisa meses passados",
       "reproduzir": "anteparo transformar && anteparo painel, no projeto Anteparo",
-      "termos": "atraso calote modalidade agro safra produtor agronegócio"
+      "termos": "atraso calote modalidade agro safra produtor agronegócio",
+      "sentido": "",
+      "grupos": ""
     },
     {
       "chave": "produto:veiculos",
@@ -250,7 +296,9 @@
       "fonte": "SCR.data do Banco Central, outubro de 2026, pessoas físicas",
       "limite": "o Banco Central publica o dado agrupado, sem contrato nem cliente, e revisa meses passados",
       "reproduzir": "anteparo transformar && anteparo painel, no projeto Anteparo",
-      "termos": "atraso calote modalidade carro moto automóvel"
+      "termos": "atraso calote modalidade carro moto automóvel",
+      "sentido": "",
+      "grupos": ""
     },
     {
       "chave": "projecao:erro",
@@ -260,7 +308,9 @@
       "fonte": "séries do Banco Central e do IBGE, 95 previsões refeitas",
       "limite": "seis meses são o horizonte testado, e choque que nunca aconteceu não aparece no teste",
       "reproduzir": "anteparo treinar, no projeto Anteparo",
-      "termos": "previsão projeção futuro vai subir estimar desemprego juros"
+      "termos": "previsão projeção futuro vai subir estimar desemprego juros",
+      "sentido": "certeza=não",
+      "grupos": "previsão=0,33; repetir=0,47"
     },
     {
       "chave": "provisao:cobertura",
@@ -270,7 +320,9 @@
       "fonte": "base pública de cartão de Taiwan (UCI), 29.965 clientes",
       "limite": "a perda depois da cobrança, de 65%, é hipótese declarada e não estimativa, porque a base não traz recuperação",
       "reproduzir": "anteparo provisionar, no projeto Anteparo",
-      "termos": "reserva perda esperada estágio CMN 4.966 banco calote"
+      "termos": "reserva perda esperada estágio CMN 4.966 banco calote",
+      "sentido": "",
+      "grupos": ""
     },
     {
       "chave": "provisao:hipotese",
@@ -280,7 +332,9 @@
       "fonte": "base pública de cartão de Taiwan (UCI), 29.965 clientes",
       "limite": "a base não é brasileira e é de 2005: não existe base pública do Brasil com contrato a contrato e inadimplência marcada",
       "reproduzir": "anteparo provisionar, no projeto Anteparo",
-      "termos": "sensibilidade premissa LGD IFRS 9 move pesa impacto"
+      "termos": "sensibilidade premissa LGD IFRS 9 move pesa impacto",
+      "sentido": "",
+      "grupos": "perda=30,8%; juros=2,9%"
     },
     {
       "chave": "provisao:um-mes",
@@ -290,7 +344,9 @@
       "fonte": "base pública de cartão de Taiwan (UCI), 29.965 clientes",
       "limite": "a base não é brasileira e é de 2005: não existe base pública do Brasil com contrato a contrato e inadimplência marcada",
       "reproduzir": "anteparo treinar, no projeto Anteparo",
-      "termos": "horizonte doze meses erro aumento significativo estágio 2"
+      "termos": "horizonte doze meses erro aumento significativo estágio 2",
+      "sentido": "tamanho=maior",
+      "grupos": ""
     },
     {
       "chave": "quintil:acoes",
@@ -300,7 +356,9 @@
       "fonte": "cotas diárias da CVM, 3.333 fundos e 15.453 pares de anos seguidos",
       "limite": "só entra o fundo presente nos dois períodos; o que fechou no meio sai, e é justamente o que foi mal, então a persistência está superestimada",
       "reproduzir": "python experimentos/02_persistencia.py, no projeto Prumo",
-      "termos": "quintil ranking vencedores campeões topo lista mais rentáveis bolsa renda variável papéis"
+      "termos": "quintil ranking vencedores campeões topo lista mais rentáveis bolsa renda variável papéis",
+      "sentido": "",
+      "grupos": "melhores=10,1%; piores=13,7%"
     },
     {
       "chave": "quintil:cambial",
@@ -310,7 +368,9 @@
       "fonte": "cotas diárias da CVM, 62 fundos e 367 pares de anos seguidos",
       "limite": "só entra o fundo presente nos dois períodos; o que fechou no meio sai, e é justamente o que foi mal, então a persistência está superestimada",
       "reproduzir": "python experimentos/02_persistencia.py, no projeto Prumo",
-      "termos": "quintil ranking vencedores campeões topo lista mais rentáveis dólar moeda câmbio"
+      "termos": "quintil ranking vencedores campeões topo lista mais rentáveis dólar moeda câmbio",
+      "sentido": "",
+      "grupos": "melhores=8,0%; piores=9,9%"
     },
     {
       "chave": "quintil:fmp-fgts",
@@ -320,7 +380,9 @@
       "fonte": "cotas diárias da CVM, 93 fundos e 522 pares de anos seguidos",
       "limite": "só entra o fundo presente nos dois períodos; o que fechou no meio sai, e é justamente o que foi mal, então a persistência está superestimada",
       "reproduzir": "python experimentos/02_persistencia.py, no projeto Prumo",
-      "termos": "quintil ranking vencedores campeões topo lista mais rentáveis FGTS privatização"
+      "termos": "quintil ranking vencedores campeões topo lista mais rentáveis FGTS privatização",
+      "sentido": "",
+      "grupos": "melhores=19,4%; piores=18,3%"
     },
     {
       "chave": "quintil:multimercado",
@@ -330,7 +392,9 @@
       "fonte": "cotas diárias da CVM, 10.743 fundos e 49.539 pares de anos seguidos",
       "limite": "só entra o fundo presente nos dois períodos; o que fechou no meio sai, e é justamente o que foi mal, então a persistência está superestimada",
       "reproduzir": "python experimentos/02_persistencia.py, no projeto Prumo",
-      "termos": "quintil ranking vencedores campeões topo lista mais rentáveis hedge macro"
+      "termos": "quintil ranking vencedores campeões topo lista mais rentáveis hedge macro",
+      "sentido": "",
+      "grupos": "melhores=10,3%; piores=8,0%"
     },
     {
       "chave": "quintil:renda-fixa",
@@ -340,7 +404,9 @@
       "fonte": "cotas diárias da CVM, 4.311 fundos e 21.046 pares de anos seguidos",
       "limite": "só entra o fundo presente nos dois períodos; o que fechou no meio sai, e é justamente o que foi mal, então a persistência está superestimada",
       "reproduzir": "python experimentos/02_persistencia.py, no projeto Prumo",
-      "termos": "quintil ranking vencedores campeões topo lista mais rentáveis título conservador"
+      "termos": "quintil ranking vencedores campeões topo lista mais rentáveis título conservador",
+      "sentido": "",
+      "grupos": "melhores=10,1%; piores=7,5%"
     },
     {
       "chave": "taxa:cobertura",
@@ -350,7 +416,9 @@
       "fonte": "cadastro de fundos da CVM",
       "limite": "o campo só existe no cadastro antigo, que virou histórico depois da Resolução CVM 175, e quem tem taxa informada são os fundos mais velhos",
       "reproduzir": "python experimentos/03_taxa.py, no projeto Prumo",
-      "termos": "custo cobrança informada disponível cadastro"
+      "termos": "custo cobrança informada disponível cadastro",
+      "sentido": "alcance=parte",
+      "grupos": ""
     },
     {
       "chave": "taxa:efeito",
@@ -360,7 +428,9 @@
       "fonte": "CVM, 6.439 fundos e 18.815 observações anuais",
       "limite": "só 17,4% dos fundos têm a taxa informada, e a cota já vem descontada da taxa",
       "reproduzir": "python experimentos/03_taxa.py, no projeto Prumo",
-      "termos": "caro barato custo cobra retorno líquido desempenho"
+      "termos": "caro barato custo cobra retorno líquido desempenho",
+      "sentido": "efeito=incerto",
+      "grupos": ""
     }
   ]
 }

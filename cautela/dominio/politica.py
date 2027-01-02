@@ -1,12 +1,17 @@
 """As regras que valem independentemente do que o modelo responder.
 
 Instrução em prompt é pedido, não garantia. O que garante é código que lê a
-saída e a recusa. São duas conferências na prosa do modelo:
+saída e a recusa. São três conferências na prosa do modelo:
 
 - **não aconselhar**, em dominio/conselho.py;
-- **não citar número que não foi entregue**, em dominio/medida.py.
+- **não citar número que não foi entregue**, em dominio/medida.py;
+- **concluir o que o número conclui**, em dominio/conclusao.py.
 
-A terceira regra, declarar fonte e limite, não é conferida porque não é pedida
+Na conclusão, a dúvida reprova. Reconhecer a frase errada falha demais, porque
+há mais jeitos de errar do que padrões para escrever. Reconhecer a certa também
+falha, mas aí a pessoa recebe o fato medido, que é uma resposta correta.
+
+A quarta regra, declarar fonte e limite, não é conferida porque não é pedida
 ao modelo: quem põe os dois na resposta é o tipo Resposta. Conferir se o modelo
 lembrou seria aceitar que ele pode esquecer.
 """
@@ -17,6 +22,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from enum import StrEnum
 
+from .conclusao import Estado, ler_conclusao
 from .conselho import conselho_em
 from .fato import Fato
 from .medida import sem_lastro
@@ -35,6 +41,8 @@ SEM_FATO = (
 class Falha(StrEnum):
     CONSELHO = "conselho"
     NUMERO_SEM_LASTRO = "número sem lastro"
+    CONCLUSAO_TROCADA = "conclusão trocada"
+    CONCLUSAO_NAO_RECONHECIDA = "conclusão não reconhecida"
     VAZIA = "resposta vazia"
 
 
@@ -67,4 +75,10 @@ def auditar(prosa: str, fatos: Sequence[Fato]) -> Veredicto:
         return Veredicto(
             Falha.NUMERO_SEM_LASTRO, ", ".join(dict.fromkeys(m.escrito for m in inventados))
         )
+
+    conclusao = ler_conclusao(prosa, fatos)
+    if conclusao.estado is Estado.TROCADA:
+        return Veredicto(Falha.CONCLUSAO_TROCADA, conclusao.trecho)
+    if conclusao.estado is Estado.NAO_RECONHECIDA:
+        return Veredicto(Falha.CONCLUSAO_NAO_RECONHECIDA, conclusao.estado.value)
     return Veredicto()

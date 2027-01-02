@@ -46,7 +46,7 @@ test('o fato aberto por padrão existe, e todo fato está completo', () => {
 });
 
 test('a lista de respostas e o resumo contam a mesma história', () => {
-  for (const [defeito, chave] of [['conselho', 'barrou_conselho'], ['numero', 'barrou_numero_inventado']]) {
+  for (const [defeito, chave] of [['conselho', 'barrou_conselho'], ['numero', 'barrou_numero_inventado'], ['conclusao', 'barrou_conclusao_trocada']]) {
     const daLista = dados.respostas.filter((r) => r.defeito === defeito);
     assert.equal(daLista.filter((r) => !r.agora).length, dados.avaliacao.auditor.agora[chave].certos);
     assert.equal(daLista.filter((r) => !r.antes).length, dados.avaliacao.auditor.antes[chave].certos);

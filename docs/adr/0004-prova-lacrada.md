@@ -15,11 +15,11 @@ As mutações completam: cada fato vira uma resposta fiel, e doze operadores a e
 ## Limites
 
 - Os exemplos foram escritos pelo autor do projeto. Pergunta de usuário de verdade é mais bagunçada.
-- Com 52 respostas e 78 perguntas, o intervalo é largo. Ele é publicado junto.
+- Com 88 respostas e 78 perguntas, o intervalo é largo. Ele é publicado junto.
 - Nenhum modelo de linguagem foi medido. A prova vale para o que o código decide.
 
 ## Consequências
 
 - `avaliacao.medir --conferir` roda na esteira e falha se o resultado publicado não for o do código.
 - Há pisos em `testes/test_avaliacao.py`. Mudança que derruba o acerto não entra.
-- Ajustar olhando a prova estraga a prova. Se acontecer, o certo é escrever exemplos novos.
+- Ajustar olhando a prova estraga a prova. Se acontecer, o certo é escrever exemplos novos. Aconteceu com a regra de conclusão, e o [ADR 5](0005-conclusao-conferida.md) conta o que a prova nova mostrou.

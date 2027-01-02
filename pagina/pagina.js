@@ -60,6 +60,25 @@ function medidas(d) {
   halteres(corpo, { rotulo: 'Acerto por medida', itens, nomes: VERSOES, formato: porcento });
 }
 
+const MODOS = ['Barra a reconhecida como errada', 'Exige reconhecer a certa'];
+const PROVAS = [['conhecida', 'Exemplos conhecidos'], ['cega', 'Prova cega']];
+const DECISOES = [['barrou_trocada', 'barrou a trocada'], ['aprovou_boa', 'aprovou a boa']];
+
+function conclusao(d) {
+  const itens = PROVAS.flatMap(([prova, nomeDaProva]) => DECISOES.map(([chave, decisao]) => {
+    const [a, b] = ['barra_a_errada', 'exige_a_certa'].map((modo) => d.avaliacao.conclusao[prova][modo][chave]);
+    return { nome: `${nomeDaProva}: ${decisao}`, a: a.valor, b: b.valor, textoA: porExtenso(a), textoB: porExtenso(b), faixas: [faixa(a), faixa(b)] };
+  }));
+  const corpo = moldura($('g-conclusao'), {
+    titulo: 'Decisão certa da regra de conclusão',
+    sub: 'Nos exemplos que o autor conhecia ao escrever a regra, e nos que escreveu depois de congelá-la.',
+    series: SERIES.map((s, i) => ({ ...s, nome: MODOS[i] })),
+    colunas: ['Prova', ...MODOS, 'Intervalo de 95% em uso'],
+    linhas: itens.map((i) => [i.nome, i.textoA, i.textoB, i.faixas[1]]),
+  });
+  halteres(corpo, { rotulo: 'Decisão certa por prova', itens, nomes: MODOS, formato: porcento });
+}
+
 function mutacoes(d) {
   const itens = [...d.avaliacao.mutacoes]
     .sort((x, y) => Number(y.defeituosa) - Number(x.defeituosa))
@@ -70,7 +89,7 @@ function mutacoes(d) {
     }));
   const corpo = moldura($('g-mutacoes'), {
     titulo: 'Decisão certa do auditor, por mutação',
-    sub: 'As que começam com “Fiel” não têm defeito, e o certo é deixar passar. Trocar dois números de lugar quase sempre escapa: os dois estão no fato, e o auditor não sabe qual é qual.',
+    sub: 'As que começam com “Fiel” não têm defeito, e o certo é deixar passar. Trocar dois números de lugar ainda escapa mais da metade das vezes: só alguns fatos dizem de quem é cada número.',
     series: SERIES,
     colunas: ['Mutação', 'O certo é', ...VERSOES],
     linhas: itens.map((i) => [i.nome, i.tipo, i.textoA, i.textoB]),
@@ -135,6 +154,7 @@ function acervo(d) {
 function graficos(d) {
   medidas(d);
   mutacoes(d);
+  conclusao(d);
   corte(d);
 }
 
